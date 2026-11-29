@@ -5,8 +5,15 @@
     <link>https://dn-people.com/blog/</link>
     <description>스마트폰 구매, 요금제, 번호이동을 이해하기 쉽게 설명하는 동네방네 공식 가이드</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 27 Nov 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0900</lastBuildDate>
     <atom:link href="https://dn-people.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>아이폰 사진이 사라졌을 때 보관함 확인 순서</title>
+      <link>https://dn-people.com/blog/iphone-missing-photos-check/</link>
+      <guid isPermaLink="true">https://dn-people.com/blog/iphone-missing-photos-check/</guid>
+      <description>아이폰 사진이 사라졌다면 최근 삭제된 항목, 가려진 항목, 공유 보관함과 iCloud 사진 동기화 상태를 차례로 확인하세요. 핸드폰 살 땐 동네방네 dnbn.co.kr</description>
+      <pubDate>Mon, 30 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>휴대폰 번호이동이 막힐 때 가입제한 확인 순서</title>
       <link>https://dn-people.com/blog/mobile-signup-limit-check/</link>
