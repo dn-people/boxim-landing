@@ -7,6 +7,7 @@
 ## 발행됨
 | 날짜 | slug | 제목 | 타깃 키워드 | 검색 의도 | 카테고리 |
 |---|---|---|---|---|---|
+| 2026-12-03 | kimchi-fridge-freezer-modes | 김치냉장고 구독 전 칸별 냉장·냉동 전환 확인 | 김치냉장고 냉동 전환, 김치냉장고 상칸 분리, 김치냉장고 구독 냉동실 | 구독 신청 전에 모델별 냉동 전환 칸과 상칸 구조를 비교하고, 냉동식품 수납 치수와 방문관리 조건을 확인 | rental |
 | 2026-12-01 | galaxy-ring-fit-charging | 갤럭시 링 사양 기반 리뷰, 사이즈·충전 케이스 선택 | 갤럭시 링 사이즈 키트, 갤럭시 링 호수별 배터리, 갤럭시 링 충전 케이스 구성 | 구매 전 샘플 링의 24시간 착용으로 호수를 고르고, 호수별 배터리·충전 케이스 구성·휴대폰 연결 조건을 확인 | product-reviews |
 | 2026-11-30 | iphone-missing-photos-check | 아이폰 사진이 사라졌을 때 보관함 확인 순서 | 아이폰 사진이 사라졌을 때, 아이폰 가려진 항목 확인, 아이폰 사진 공유 보관함 확인 | 이미 보이지 않는 사진의 최근 삭제·가리기·공유 보기·동기화 상태를 구분하고 기기에 남은 복구된 항목 확인 | it-tech |
 | 2026-11-27 | mobile-signup-limit-check | 휴대폰 번호이동이 막힐 때 가입제한 확인 순서 | 번호이동 가입제한 해지, 엠세이퍼 가입제한 확인, 가입제한서비스 기본 제공 | 본인이 요청한 번호이동이 제한됐을 때 11월 20일 기본 제공 범위, 명의자 해지, 접수 재시도 및 완료 후 재설정 확인 | carrier-issues |
@@ -104,7 +105,7 @@
 | it-tech | 아이폰 도난당한 기기 보호, 보안 지연 확인 기준 | 분실 전 생체 인증·보안 지연·익숙한 장소와 항상 요구 옵션을 구분해 보호 설정 점검 | Apple 도난당한 기기 보호 공식 안내 https://support.apple.com/ko-kr/120340 |
 | buying-guides | 알뜰폰 유심 배송 뒤 미개통 취소 전 확인할 조건 | 유심 수령 뒤 취소·비용·개통 상태 점검 | 알뜰폰허브 요금제 상세 안내 |
 | carrier-issues | 해외 장기정지 중 인증 문자 수신 조건 확인 | 해외 체류 중 국내 번호가 필요한 이용자가 SMS 본인확인·PASS·ARS의 지원 여부와 귀국 전 해제 절차를 비교 | KT 해외 장기 체류 공식 안내 https://globalroaming.kt.com/info/all |
-| rental | 김치냉장고 구독 전 칸별 냉장·냉동 전환 확인 | 김치 외 식재료도 보관할 때 상칸 분리 구조와 칸별 냉동 전환 지원을 모델별 사양에서 확인 | LG전자 김치톡톡 Z408MPSF23 공식 구독 상세 https://www.lge.co.kr/product/care-solutions/kimchi-refrigerators/z408mpsf23?modelId=MD10244829&pdpType=SUBSCRIPTION |
+| rental | 무선청소기 구독 전 배터리 추가 제공과 회수 세척 확인 | 스틱형 무선청소기 구입 시 받은 배터리와 계약 중 추가 제공 시점을 구분하고 회수 중 청소기 이용 공백을 비교 | LG전자 2026년 11월 공식 카탈로그 코드제로 무선청소기 회수 관리 https://www.lge.co.kr/kr/ebook/2026/november/mart/mart/catImage/665/20261112_mart_catalogue.pdf#page=119 |
 | rental | 안마의자 구독 전 반입 폭·리클라이닝 공간 확인 순서 | 출입문·복도 반입 치수와 등받이를 눕혔을 때의 자리, 가죽 교체 관리 범위를 확인 | LG전자 힐링미 MX6 구독 상세 https://www.lge.co.kr/product/care-solutions/massage-chairs/mh65cc?modelId=MD09925826&pdpType=SUBSCRIPTION&subscCategoryKeyId=231091 및 베스트샵 설치 여유 안내 https://bestshop.lge.co.kr/story/insight/detail/IN10035000 |
 | product-reviews | 갤럭시 버즈4·버즈4 프로 착용 구조 사양 기반 리뷰 | 오픈형과 실리콘 이어팁이 있는 커널형의 구조 및 모델별 공개 사양을 대조해 착용 방식으로 선택 | 삼성전자 버즈 모델 비교 https://www.samsung.com/sec/buds/compare/ |
 | product-reviews | 갤럭시 북6 울트라 내장·외장 그래픽 사양 기반 리뷰 | 같은 16형 울트라에서 전용 그래픽 메모리가 필요한 앱을 기준으로 GPU 탑재 여부와 100W·140W 어댑터 사양을 대조 | 삼성전자 내장형 https://www.samsung.com/sec/support/model/NT960UJG-KC72Y/ 및 외장형 https://www.samsung.com/sec/support/model/NT960UJH-XC94Y/ |
