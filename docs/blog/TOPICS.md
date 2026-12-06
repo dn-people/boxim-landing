@@ -7,6 +7,7 @@
 ## 발행됨
 | 날짜 | slug | 제목 | 타깃 키워드 | 검색 의도 | 카테고리 |
 |---|---|---|---|---|---|
+| 2026-12-07 | massage-chair-space-check | 안마의자 구독 전 반입 폭과 설치 공간 확인 순서 | 안마의자 구독, 안마의자 반입 폭, 리클라이닝 공간 | 안마의자 구독 전에 포장 폭과 실제 반입 경로를 대조하고, 리클라이닝 시 바닥 깊이와 가죽 교체 부위·시점을 확인 | rental |
 | 2026-12-04 | iphone-airdrop-recipient-check | 아이폰 에어드롭에 상대가 안 보일 때 확인 순서 | 아이폰 에어드롭 상대 안 뜸, AirDrop 연락처만 안 보임, 아이폰 AirDrop 코드 | 목록에 수신자가 나타나지 않을 때 두 아이폰의 연결과 받는 쪽 수신 범위를 확인하고, 연락처 인식과 코드 요청을 구분 | it-tech |
 | 2026-12-03 | kimchi-fridge-freezer-modes | 김치냉장고 구독 전 칸별 냉장·냉동 전환 확인 | 김치냉장고 냉동 전환, 김치냉장고 상칸 분리, 김치냉장고 구독 냉동실 | 구독 신청 전에 모델별 냉동 전환 칸과 상칸 구조를 비교하고, 냉동식품 수납 치수와 방문관리 조건을 확인 | rental |
 | 2026-12-01 | galaxy-ring-fit-charging | 갤럭시 링 사양 기반 리뷰, 사이즈·충전 케이스 선택 | 갤럭시 링 사이즈 키트, 갤럭시 링 호수별 배터리, 갤럭시 링 충전 케이스 구성 | 구매 전 샘플 링의 24시간 착용으로 호수를 고르고, 호수별 배터리·충전 케이스 구성·휴대폰 연결 조건을 확인 | product-reviews |
@@ -107,7 +108,7 @@
 | buying-guides | 알뜰폰 유심 배송 뒤 미개통 취소 전 확인할 조건 | 유심 수령 뒤 취소·비용·개통 상태 점검 | 알뜰폰허브 요금제 상세 안내 |
 | carrier-issues | 해외 장기정지 중 인증 문자 수신 조건 확인 | 해외 체류 중 국내 번호가 필요한 이용자가 SMS 본인확인·PASS·ARS의 지원 여부와 귀국 전 해제 절차를 비교 | KT 해외 장기 체류 공식 안내 https://globalroaming.kt.com/info/all |
 | rental | 무선청소기 구독 전 배터리 추가 제공과 회수 세척 확인 | 스틱형 무선청소기 구입 시 받은 배터리와 계약 중 추가 제공 시점을 구분하고 회수 중 청소기 이용 공백을 비교 | LG전자 2026년 11월 공식 카탈로그 코드제로 무선청소기 회수 관리 https://www.lge.co.kr/kr/ebook/2026/november/mart/mart/catImage/665/20261112_mart_catalogue.pdf#page=119 |
-| rental | 안마의자 구독 전 반입 폭·리클라이닝 공간 확인 순서 | 출입문·복도 반입 치수와 등받이를 눕혔을 때의 자리, 가죽 교체 관리 범위를 확인 | LG전자 힐링미 MX6 구독 상세 https://www.lge.co.kr/product/care-solutions/massage-chairs/mh65cc?modelId=MD09925826&pdpType=SUBSCRIPTION&subscCategoryKeyId=231091 및 베스트샵 설치 여유 안내 https://bestshop.lge.co.kr/story/insight/detail/IN10035000 |
+| rental | 광파오븐 구독 전 스팀 케어와 부품 교체 확인 | 조리 후 직접 닦는 범위와 계약 기간 내 스팀 케어·마이카 시트 교체 시점을 모델별로 대조 | LG전자 MLJ32EWSO 구독 상세 https://www.lge.co.kr/product/care-solutions/microwaves-and-ovens/mlj32ewso?dpType=careTab |
 | product-reviews | 갤럭시 버즈4·버즈4 프로 착용 구조 사양 기반 리뷰 | 오픈형과 실리콘 이어팁이 있는 커널형의 구조 및 모델별 공개 사양을 대조해 착용 방식으로 선택 | 삼성전자 버즈 모델 비교 https://www.samsung.com/sec/buds/compare/ |
 | product-reviews | 갤럭시 북6 울트라 내장·외장 그래픽 사양 기반 리뷰 | 같은 16형 울트라에서 전용 그래픽 메모리가 필요한 앱을 기준으로 GPU 탑재 여부와 100W·140W 어댑터 사양을 대조 | 삼성전자 내장형 https://www.samsung.com/sec/support/model/NT960UJG-KC72Y/ 및 외장형 https://www.samsung.com/sec/support/model/NT960UJH-XC94Y/ |
 | buying-guides | 가정용 인터넷 100메가·500메가 선택 기준 | 가정 내 여러 기기의 동시 사용, 최대 속도 표시와 공유기·유선 연결을 확인해 속도 등급을 결정 | KT 요고 인터넷 공식 요금·공유기 안내 https://product.kt.com/wDic/productDetail.do?ItemCode=1676 |
