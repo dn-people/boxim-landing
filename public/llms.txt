@@ -38,3 +38,7 @@
 - [핸드폰 구매처 비교 가이드](https://dn-people.com/blog/best-phone-buying-site/): 자급제, 통신사 약정, 알뜰폰, 오픈박스, 중고폰을 총비용과 계약 조건으로 비교하는 방법
 - [오픈박스폰 등급 확인 가이드](https://dn-people.com/blog/openbox-phone-grade-guide/): 외관, 배터리, 기능, 구성품, 보증 기준
 - [자급제폰과 통신사 약정 총비용 비교](https://dn-people.com/blog/unlocked-vs-carrier-cost/): 단말기값과 월 요금을 같은 기준으로 비교하는 방법
+- [다이렉트5G 48과 0 청년 다이렉트 48 비교](https://dn-people.com/blog/tida48-vs-youth48/): 월 48,000원으로 같은 두 SKT 유심 요금제의 데이터(110GB·160GB)와 가입 나이 차이, 공통 네이버페이 혜택
+- [티다이렉트 네이버페이 포인트 지급 조건과 지급일](https://dn-people.com/blog/t-direct-naverpay-guide/): 요금제 구간별 네이버페이 금액, SKT 혜택과 동네방네 추가분의 지급 조건·시점, 쿠폰 등록 방법
+- [SKT 라이트39 유심 혜택 정리](https://dn-people.com/blog/skt-light39-usim-benefit/): 신규가입 혜택 네이버페이와 A1 PRO 폴더폰 중 선택 기준, 회선 유지·선택약정 조건, 표준요금제 변경
+- [키즈폰 요금제 고르는 법](https://dn-people.com/blog/kids-phone-plan-guide/): 보유 기기, 나이, 데이터량 순서로 아이 첫 유심 요금제를 고르는 기준과 ZEM플랜 요금 비교
