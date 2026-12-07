@@ -33,7 +33,10 @@ Codex execution model setting does not select the image model.
 ## Load the rules and separate the roles
 
 Read `docs/blog/AGENT_PROMPT.md`, `docs/blog/TOPICS.md`, `docs/blog/TEMPLATE.html`,
-`public/blog/index.html`, `public/sitemap.xml`, and `public/rss.xml` completely.
+`docs/blog/PRODUCT_LINKS.json`, `public/blog/index.html`, `public/sitemap.xml`, and `public/rss.xml`
+completely. Choose the CTA product link and UTM only from `PRODUCT_LINKS.json` as described in
+`AGENT_PROMPT.md` section 2-1 (`npm run blog:product-link -- --product <key> --slug <slug>`); when no
+product fits, keep the plain `https://dnbn.co.kr/` CTA without UTM.
 
 Use three explicit passes in the same Codex run:
 

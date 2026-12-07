@@ -14,6 +14,7 @@
     "prebuild": "node scripts/generate-rss.js",
     "build": "react-scripts build",
     "check:blog-gates": "node scripts/check-blog-run-gates.js",
+    "blog:product-link": "node scripts/blog-product-links.js",
     "generate:blog-thumbnail": "node scripts/generate-blog-thumbnail.js",
     "test:blog-automation": "node --test scripts/tests/blog-automation.test.js",
     "verify:blog": "node scripts/verify-blog.js",

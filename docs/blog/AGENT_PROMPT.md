@@ -76,6 +76,40 @@
 - **카테고리:** `dnbn:category` 메타와 Article JSON-LD의 `articleSection`을 선택한 카테고리와
   일치시키고, 목록 카드의 `data-category`와 `TOPICS.md`에도 같은 ID를 기록한다.
 
+## 2-1. dnbn.co.kr 상품 링크와 UTM 규칙
+
+기준 파일은 `docs/blog/PRODUCT_LINKS.json`이며 아래 표는 그 파일과 같아야 한다(테스트로 확인).
+기존 글 변환과 신규 글 생성이 같은 표를 사용한다.
+
+<!-- PRODUCT_LINKS_TABLE:START -->
+| 상품 키 | 경로 | 앵커에 쓸 상품명 | 담당 주제 |
+|---|---|---|---|
+| `tida48` | `/mvno/detail/mno-tida-48` | SKT 다이렉트5G 48 유심 요금제 | SKT 데이터 선물·리필쿠폰·데이터 사용량, eSIM·유심기변, 번호이동 비용, 선택약정 만료, 테더링, 자급제폰 호환·자급제 vs 약정 총비용, 출고가 인상 대응 등 성인 단일 회선 유심 요금제 선택 |
+| `youth48` | `/mvno/detail/mno-youth-48` | SKT 0 청년 다이렉트 48 유심 요금제 | 청년 요금제, 청년 할인, 사회초년생·대학생 통신비 |
+| `light39` | `/mvno/detail/mno-skt-l39` | SKT 라이트39 유심 요금제 | SKT 세컨폰·서브폰, 데이터를 적게 쓰는 저가 요금제, 라이트 39 위약금·조건 |
+| `zem_smart` | `/mvno/detail/mno-zem-smart` | SKT ZEM 유심 요금제 | 자녀·키즈 휴대폰, 미성년자 개통, 자녀 요금 통보, 데이터 자동차단 |
+| `skt_plans` | `/mvno/carrier/SKT` | SKT 유심 요금제 비교 | SKT 요금제 여러 개 비교, 가족 회선 구성, 가족 통신비 |
+| `mvno_hub` | `/mvno` | 유심·알뜰폰 요금제 비교 | 알뜰폰 일반, 알뜰폰 번호이동 절차, 10원·쿠폰형 알뜰폰, 휴대폰 구매처 비교 |
+| `promo_end` | `/mvno/guide/promo-end-price` | 알뜰폰 할인 종료 후 요금 가이드 | 알뜰폰 프로모션 종료 뒤 월요금, 할인 기간 이후 요금 인상 |
+| `internet` | `/internet` | 인터넷·TV 상품 비교 | 초고속인터넷 신규 설치·이전설치·해지·재약정, 인터넷+TV 결합 |
+| `contract_phone` | `/contract_phone` | 통신사 약정 휴대폰 | 갤럭시·아이폰 신모델 사양 비교와 구매, 사전 주문, 휴대폰 계약서 지원금·할부금 |
+| `rental` | `/rental` | 가전 렌탈 비교·상담 | 정수기·공기청정기·에어컨·세탁기·건조기·냉장고·김치냉장고·식기세척기·의류관리기·전기레인지·로봇청소기·제습기·안마의자 등 가전 렌탈·구독 |
+<!-- PRODUCT_LINKS_TABLE:END -->
+
+- 주제에 맞는 상품을 위 표에서 하나 고른다. 맞는 상품이 없으면(기기 설정·보안·배터리·사진·알림 같은 생활 팁, 요금 이의신청·결제 피해·불공정 판매·환급 같은 소비자 보호, 로밍, 분실·수리·보험, 중고폰, 태블릿·워치·버즈·링·노트북 리뷰, AI 정책)
+  상품 링크를 억지로 넣지 않는다.
+- 상품을 골랐다면 `npm run blog:product-link -- --product <상품 키> --slug <slug>`로 `CTA_URL`과
+  `CTA_LINK_TEXT`를 얻어 `TEMPLATE.html`의 `{{CTA_URL}}`, `{{CTA_LINK_TEXT}}`에 넣는다. href 안의
+  `&`는 `&amp;`로 쓴다. 본문에서 같은 상품 페이지를 언급할 때도 같은 URL을 쓴다.
+- 맞는 상품이 없으면 `{{CTA_URL}}`은 `https://dnbn.co.kr/`, `{{CTA_LINK_TEXT}}`는 `dnbn.co.kr`로 두고
+  UTM을 붙이지 않는다.
+- UTM 형식: `utm_source=dnpeople&utm_medium=blog&utm_campaign=<상품 키>&utm_content=<slug>`.
+  UTM은 dn-people.com에서 dnbn.co.kr로 나가는 `<a>` 링크에만 붙인다. canonical, og:url, sitemap,
+  RSS, llms.txt, JSON-LD(author·publisher url은 `https://dnbn.co.kr/` 유지), 사이트 내부 링크에는 넣지 않는다.
+- 앵커 텍스트에는 상품명을 넣되 가격·포인트·혜택 금액은 쓰지 않는다. 상품 조건을 본문에 쓸 때는
+  다른 사실과 같이 발행 당일 확인한다.
+- `npm run verify:blog`가 상품 경로 링크의 UTM이 상품 키·slug와 정확히 일치하는지 검사한다.
+
 ## 3. AEO 작성 규칙
 
 - 글 최상단의 `summary-box`에 80~150자의 직접 답변과 `기준일: YYYY년 M월 D일`을 넣는다.
@@ -96,6 +130,7 @@
 ## 5. 발행 산출물과 순서
 
 1. `docs/blog/TEMPLATE.html`을 사용해 `public/blog/<slug>/index.html`을 만들고 `{{`가 남지 않게 한다.
+   CTA 링크는 2-1의 상품 링크 규칙을 따른다.
 2. AI 이미지 도구로 썸네일 1장과 본문 보조 이미지 2장을 각각 생성한다. 썸네일은
    `--validate-only`로 1200×630 PNG를 검사하고, 본문 이미지는 1200×675 PNG인지 검사한다. 생성 결과가
    규격만 맞지 않으면 주제를 훼손하지 않는 범위에서 리사이즈·크롭 후 다시 검사한다. 생성 도구를 쓸 수
