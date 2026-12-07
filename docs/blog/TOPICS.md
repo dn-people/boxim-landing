@@ -7,6 +7,7 @@
 ## 발행됨
 | 날짜 | slug | 제목 | 타깃 키워드 | 검색 의도 | 카테고리 |
 |---|---|---|---|---|---|
+| 2026-12-08 | galaxy-buds4-fit-compare | 갤럭시 버즈4·버즈4 프로 착용 사양 기반 리뷰 | 갤럭시 버즈4 버즈4 프로 착용 차이, 갤럭시 버즈4 오픈형, 버즈4 프로 이어팁 크기 | 버즈4와 버즈4 프로 중 고를 때 귀에 닿는 구조와 이어팁 선택을 먼저 확인하고, 같은 볼륨·소음 설정·충전 조건에서 비교하는 순서를 파악 | product-reviews |
 | 2026-12-07 | skt-second-phone-new-number | SKT 세컨폰 새 번호 개통 방법과 라이트39 혜택 | skt 세컨폰 요금제, 세컨폰 개통 방법, 업무용 세컨폰, skt 신규가입 유심 혜택, 세컨폰 요금제 추천 | 업무용·인증용·부모님용으로 SKT 새 번호를 추가할 때 용도와 명의를 정하고, 보유 기기에 따라 라이트39 혜택을 고른 뒤 개통하는 순서와 비교 기준을 확인 | buying-guides |
 | 2026-12-07 | skt-number-port-usim-benefit | SKT 번호이동 유심 혜택, 네이버페이 받는 순서 | skt 번호이동 유심, skt 번호이동 혜택, 알뜰폰에서 skt 번호이동, skt 다이렉트 요금제 번호이동, skt 청년 요금제 번호이동, 번호이동 네이버페이 | 다른 통신사·알뜰폰에서 휴대폰은 그대로 두고 유심만 바꿔 SKT로 옮길 때 받는 네이버페이 혜택, 48 요금제 선택 기준, 번호이동 전 확인 항목과 개통 순서를 파악 | buying-guides |
 | 2026-12-07 | unlocked-phone-usim-zem-plan | 공기계 유심 개통 방법: 키즈폰 대신 SKT ZEM플랜 스마트 | 공기계 유심 개통 방법, 초등학생 핸드폰 요금제, skt 초등학생 요금제, zem 플랜 스마트, 키즈폰, 공기계 키즈폰 | 집에 남은 공기계에 유심만 새 번호로 개통해 아이 첫 폰으로 쓰는 순서와 공기계 확인 항목, ZEM플랜 3종 요금, 동네방네 혜택·유지 조건을 확인 | buying-guides |
@@ -117,6 +118,6 @@
 | carrier-issues | 해외 장기정지 중 인증 문자 수신 조건 확인 | 해외 체류 중 국내 번호가 필요한 이용자가 SMS 본인확인·PASS·ARS의 지원 여부와 귀국 전 해제 절차를 비교 | KT 해외 장기 체류 공식 안내 https://globalroaming.kt.com/info/all |
 | rental | 무선청소기 구독 전 배터리 추가 제공과 회수 세척 확인 | 스틱형 무선청소기 구입 시 받은 배터리와 계약 중 추가 제공 시점을 구분하고 회수 중 청소기 이용 공백을 비교 | LG전자 2026년 11월 공식 카탈로그 코드제로 무선청소기 회수 관리 https://www.lge.co.kr/kr/ebook/2026/november/mart/mart/catImage/665/20261112_mart_catalogue.pdf#page=119 |
 | rental | 광파오븐 구독 전 스팀 케어와 부품 교체 확인 | 조리 후 직접 닦는 범위와 계약 기간 내 스팀 케어·마이카 시트 교체 시점을 모델별로 대조 | LG전자 MLJ32EWSO 구독 상세 https://www.lge.co.kr/product/care-solutions/microwaves-and-ovens/mlj32ewso?dpType=careTab |
-| product-reviews | 갤럭시 버즈4·버즈4 프로 착용 구조 사양 기반 리뷰 | 오픈형과 실리콘 이어팁이 있는 커널형의 구조 및 모델별 공개 사양을 대조해 착용 방식으로 선택 | 삼성전자 버즈 모델 비교 https://www.samsung.com/sec/buds/compare/ |
+| product-reviews | 갤럭시 XR 처방 렌즈와 체험 조건 사양 기반 리뷰 | 안경 사용자에게 필요한 별도 처방 렌즈와 체험 전 확인할 조건을 공식 안내에 따라 구분 | 삼성전자 갤럭시 XR 액세서리 및 처방 렌즈 https://www.samsung.com/sec/xr/galaxy-xr/galaxy-xr/accessories/ |
 | product-reviews | 갤럭시 북6 울트라 내장·외장 그래픽 사양 기반 리뷰 | 같은 16형 울트라에서 전용 그래픽 메모리가 필요한 앱을 기준으로 GPU 탑재 여부와 100W·140W 어댑터 사양을 대조 | 삼성전자 내장형 https://www.samsung.com/sec/support/model/NT960UJG-KC72Y/ 및 외장형 https://www.samsung.com/sec/support/model/NT960UJH-XC94Y/ |
 | buying-guides | 가정용 인터넷 100메가·500메가 선택 기준 | 가정 내 여러 기기의 동시 사용, 최대 속도 표시와 공유기·유선 연결을 확인해 속도 등급을 결정 | KT 요고 인터넷 공식 요금·공유기 안내 https://product.kt.com/wDic/productDetail.do?ItemCode=1676 |
