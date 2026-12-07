@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "description": "dn-people.com 블로그에서 dnbn.co.kr 상품 페이지로 나가는 링크의 단일 기준. 신규 글 생성(AGENT_PROMPT.md, TEMPLATE.html, verify-blog.js)과 기존 글 변환(apply-blog-product-links.js)이 모두 이 파일을 읽는다.",
+  "baseUrl": "https://dnbn.co.kr",
+  "utm": {
+    "utm_source": "dnpeople",
+    "utm_medium": "blog",
+    "utm_campaign": "<상품 키>",
+    "utm_content": "<글 슬러그>"
+  },
+  "rules": [
+    "UTM은 dn-people.com에서 dnbn.co.kr로 나가는 <a> 링크에만 붙인다.",
+    "canonical, og:url, sitemap, RSS, llms.txt, JSON-LD, dn-people.com 내부 링크에는 UTM을 넣지 않는다.",
+    "주제에 맞는 상품이 없으면 상품 링크를 억지로 넣지 않고 CTA는 https://dnbn.co.kr/ 홈을 UTM 없이 사용한다.",
+    "상품 링크의 앵커 텍스트에는 상품명(label)을 넣고, 가격·혜택 금액은 앵커 텍스트에 쓰지 않는다."
+  ],
+  "products": {
+    "tida48": {
+      "path": "/mvno/detail/mno-tida-48",
+      "label": "SKT 다이렉트5G 48 유심 요금제",
+      "topics": "SKT 데이터 선물·리필쿠폰·데이터 사용량, eSIM·유심기변, 번호이동 비용, 선택약정 만료, 테더링, 자급제폰 호환·자급제 vs 약정 총비용, 출고가 인상 대응 등 성인 단일 회선 유심 요금제 선택"
+    },
+    "youth48": {
+      "path": "/mvno/detail/mno-youth-48",
+      "label": "SKT 0 청년 다이렉트 48 유심 요금제",
+      "topics": "청년 요금제, 청년 할인, 사회초년생·대학생 통신비"
+    },
+    "light39": {
+      "path": "/mvno/detail/mno-skt-l39",
+      "label": "SKT 라이트39 유심 요금제",
+      "topics": "SKT 세컨폰·서브폰, 데이터를 적게 쓰는 저가 요금제, 라이트 39 위약금·조건"
+    },
+    "zem_smart": {
+      "path": "/mvno/detail/mno-zem-smart",
+      "label": "SKT ZEM 유심 요금제",
+      "topics": "자녀·키즈 휴대폰, 미성년자 개통, 자녀 요금 통보, 데이터 자동차단"
+    },
+    "skt_plans": {
+      "path": "/mvno/carrier/SKT",
+      "label": "SKT 유심 요금제 비교",
+      "topics": "SKT 요금제 여러 개 비교, 가족 회선 구성, 가족 통신비"
+    },
+    "mvno_hub": {
+      "path": "/mvno",
+      "label": "유심·알뜰폰 요금제 비교",
+      "topics": "알뜰폰 일반, 알뜰폰 번호이동 절차, 10원·쿠폰형 알뜰폰, 휴대폰 구매처 비교"
+    },
+    "promo_end": {
+      "path": "/mvno/guide/promo-end-price",
+      "label": "알뜰폰 할인 종료 후 요금 가이드",
+      "topics": "알뜰폰 프로모션 종료 뒤 월요금, 할인 기간 이후 요금 인상"
+    },
+    "internet": {
+      "path": "/internet",
+      "label": "인터넷·TV 상품 비교",
+      "topics": "초고속인터넷 신규 설치·이전설치·해지·재약정, 인터넷+TV 결합"
+    },
+    "contract_phone": {
+      "path": "/contract_phone",
+      "label": "통신사 약정 휴대폰",
+      "topics": "갤럭시·아이폰 신모델 사양 비교와 구매, 사전 주문, 휴대폰 계약서 지원금·할부금"
+    },
+    "rental": {
+      "path": "/rental",
+      "label": "가전 렌탈 비교·상담",
+      "topics": "정수기·공기청정기·에어컨·세탁기·건조기·냉장고·김치냉장고·식기세척기·의류관리기·전기레인지·로봇청소기·제습기·안마의자 등 가전 렌탈·구독"
+    }
+  },
+  "noProductTopics": "기기 설정·보안·배터리·사진·알림 같은 생활 팁, 요금 이의신청·결제 피해·불공정 판매·환급 같은 소비자 보호, 로밍, 분실·수리·보험, 중고폰, 태블릿·워치·버즈·링·노트북 리뷰, AI 정책",
+  "migration": {
+    "date": "2026-12-07",
+    "source": "blog-link-change-list.md (승인본)",
+    "bundles": {
+      "A": {
+        "description": "주력 유심 상품으로 연결: dnbn.co.kr 홈 링크를 상품 URL로 교체",
+        "replaceHomeLinks": true,
+        "posts": {
+          "child-data-cutoff-check": "zem_smart",
+          "child-mobile-bill-alerts": "zem_smart",
+          "data-gift-recipient-check": "tida48",
+          "data-refill-coupon-check": "tida48",
+          "data-usage-plan-guide": "tida48",
+          "esim-device-id-check": "tida48",
+          "family-mobile-cost-plan": "skt_plans",
+          "galaxy-s26-price-increase": "tida48",
+          "minor-phone-opening": "zem_smart",
+          "number-transfer-fee-check": "tida48",
+          "selective-discount-renewal": "tida48",
+          "tethering-shared-data-check": "tida48",
+          "unlocked-phone-compatibility-check": "tida48",
+          "unlocked-vs-carrier-cost": "tida48",
+          "usim-change-device-registration": "tida48"
+        }
+      },
+      "B": {
+        "description": "유심·알뜰폰 허브/가이드로 연결",
+        "replaceHomeLinks": true,
+        "posts": {
+          "best-phone-buying-site": "mvno_hub",
+          "mvno-number-transfer-guide": "mvno_hub",
+          "mvno-post-discount-cost": "promo_end",
+          "mvno-promo-benefit-guide": "mvno_hub"
+        }
+      },
+      "C": {
+        "description": "인터넷·휴대폰 약정 페이지로 연결",
+        "replaceHomeLinks": true,
+        "posts": {
+          "fold8-series-model-guide": "contract_phone",
+          "galaxy-fe-generation-comparison": "contract_phone",
+          "galaxy-fold8-ultra-comparison": "contract_phone",
+          "galaxy-s26-fe-comparison": "contract_phone",
+          "galaxy-s26-model-comparison": "contract_phone",
+          "galaxy-s26-ultra-fold8": "contract_phone",
+          "internet-cancellation-check": "internet",
+          "internet-installation-check": "internet",
+          "internet-relocation-check": "internet",
+          "internet-renewal-cost-compare": "internet",
+          "internet-tv-bundle-guide": "internet",
+          "iphone-18-pro-preorder-guide": "contract_phone",
+          "mobile-contract-cost-check": "contract_phone"
+        }
+      },
+      "D": {
+        "description": "이미 있는 /rental 링크에 UTM만 추가 (홈 링크는 그대로 둔다)",
+        "replaceHomeLinks": false,
+        "posts": {
+          "air-conditioner-subscription-check": "rental",
+          "air-purifier-rental-cost": "rental",
+          "dehumidifier-drainage-care-check": "rental",
+          "dishwasher-rental-install-check": "rental",
+          "dryer-subscription-install-check": "rental",
+          "garment-care-rental-check": "rental",
+          "induction-subscription-install-check": "rental",
+          "kimchi-fridge-freezer-modes": "rental",
+          "massage-chair-space-check": "rental",
+          "refrigerator-subscription-install-check": "rental",
+          "rental-contract-terms-check": "rental",
+          "robot-vacuum-care-check": "rental",
+          "washer-subscription-install-check": "rental",
+          "water-purifier-rental-check": "rental"
+        }
+      }
+    }
+  }
+}

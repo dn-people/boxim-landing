@@ -272,3 +272,90 @@ test("FAQ JSON-LD mismatch is rejected", () => {
   const result = validateArticle({ html: broken, slug: publicationSlug, policy });
   assert.ok(result.errors.some((error) => error.includes("FAQ JSON-LD mismatch")));
 });
+
+const {
+  applyProductLinks,
+  buildProductUrl,
+  formatProductTable,
+  loadProductLinks,
+  migrationAssignments,
+  validateProductLinks,
+} = require("../blog-product-links");
+
+const productLinks = loadProductLinks(projectDir);
+const readArticle = (slug) => fs.readFileSync(
+  path.join(projectDir, "public", "blog", slug, "index.html"),
+  "utf8",
+);
+const publishedSlugs = () => fs.readdirSync(path.join(projectDir, "public", "blog"), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory()
+    && fs.existsSync(path.join(projectDir, "public", "blog", entry.name, "index.html")))
+  .map((entry) => entry.name);
+
+test("product URLs follow the approved UTM format", () => {
+  assert.equal(
+    buildProductUrl(productLinks, "zem_smart", "child-data-cutoff-check"),
+    "https://dnbn.co.kr/mvno/detail/mno-zem-smart?utm_source=dnpeople&utm_medium=blog&utm_campaign=zem_smart&utm_content=child-data-cutoff-check",
+  );
+  assert.deepEqual(Object.keys(productLinks.products), [
+    "tida48", "youth48", "light39", "zem_smart", "skt_plans",
+    "mvno_hub", "promo_end", "internet", "contract_phone", "rental",
+  ]);
+  assert.throws(() => buildProductUrl(productLinks, "unknown", "child-data-cutoff-check"));
+});
+
+test("agent prompt product table matches PRODUCT_LINKS.json", () => {
+  const prompt = fs.readFileSync(path.join(projectDir, "docs", "blog", "AGENT_PROMPT.md"), "utf8")
+    .replace(/\r\n/g, "\n");
+  const table = prompt.match(/<!-- PRODUCT_LINKS_TABLE:START -->\n([\s\S]*?)\n<!-- PRODUCT_LINKS_TABLE:END -->/);
+  assert.ok(table, "product table markers are missing");
+  assert.equal(table[1], formatProductTable(productLinks));
+  const template = fs.readFileSync(path.join(projectDir, "docs", "blog", "TEMPLATE.html"), "utf8");
+  assert.match(template, /<a href="\{\{CTA_URL\}\}"[^>]*>\{\{CTA_LINK_TEXT\}\}<\/a>/);
+});
+
+test("every published article uses exact UTM on dnbn.co.kr product links only", () => {
+  for (const slug of publishedSlugs()) {
+    const html = readArticle(slug);
+    assert.deepEqual(validateProductLinks(html, slug, productLinks).errors, [], slug);
+    assert.ok(!/<link\b[^>]*canonical[^>]*utm_/i.test(html), `${slug} canonical has UTM`);
+    assert.ok(!/"url":\s*"[^"]*utm_/.test(html), `${slug} JSON-LD url has UTM`);
+  }
+  for (const file of ["sitemap.xml", "rss.xml", "llms.txt"]) {
+    assert.ok(!fs.readFileSync(path.join(projectDir, "public", file), "utf8").includes("utm_"), file);
+  }
+});
+
+test("migrated articles link their assigned product and the migration is idempotent", () => {
+  const counts = {};
+  for (const assignment of migrationAssignments(productLinks)) {
+    const html = readArticle(assignment.slug);
+    const { productKeys } = validateProductLinks(html, assignment.slug, productLinks);
+    assert.deepEqual(productKeys, [assignment.productKey], assignment.slug);
+    if (assignment.replaceHomeLinks)
+      assert.ok(!/<a\b[^>]*href="https:\/\/dnbn\.co\.kr\/"/.test(html), `${assignment.slug} keeps a home link`);
+    const reapplied = applyProductLinks(html, { config: productLinks, ...assignment });
+    assert.equal(reapplied.html, html, `${assignment.slug} is not idempotent`);
+    counts[assignment.bundle] = (counts[assignment.bundle] || 0) + 1;
+  }
+  assert.deepEqual(counts, { A: 15, B: 4, C: 13, D: 14 });
+});
+
+test("product link validation rejects missing, mismatched, and internal UTM", () => {
+  const slug = "sample-topic-check";
+  const link = (href) => `<a href="${href}" target="_blank" rel="noopener">x</a>`;
+  const good = buildProductUrl(productLinks, "internet", slug).replace(/&/g, "&amp;");
+  assert.deepEqual(validateProductLinks(link(good), slug, productLinks).errors, []);
+  assert.deepEqual(validateProductLinks(link("https://dnbn.co.kr/"), slug, productLinks).errors, []);
+  assert.equal(validateProductLinks(link("https://dnbn.co.kr/internet"), slug, productLinks).errors.length, 1);
+  assert.equal(validateProductLinks(
+    link(buildProductUrl(productLinks, "internet", "other-topic-check")), slug, productLinks,
+  ).errors.length, 1);
+  assert.equal(validateProductLinks(
+    link("https://dnbn.co.kr/internet?utm_source=dnpeople&utm_medium=blog&utm_campaign=rental&utm_content=sample-topic-check"),
+    slug,
+    productLinks,
+  ).errors.length, 1);
+  assert.equal(validateProductLinks(link("/blog/?utm_source=dnpeople"), slug, productLinks).errors.length, 1);
+  assert.equal(validateProductLinks(link("https://dnbn.co.kr/company?utm_source=dnpeople"), slug, productLinks).errors.length, 1);
+});

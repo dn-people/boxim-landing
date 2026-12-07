@@ -6,6 +6,7 @@ const {
   parsePublishedRows,
   validateCategoryPlan,
 } = require("./blog-categories");
+const { loadProductLinks, validateProductLinks } = require("./blog-product-links");
 
 const PROJECT_DIR = path.join(__dirname, "..");
 const EXPECTED_WIDTH = 1200;
@@ -107,6 +108,7 @@ const validateArticle = ({
   requireInlineImages = false,
   requireCategoryMetadata = false,
   expectedCategory,
+  productLinkConfig = loadProductLinks(),
 }) => {
   const errors = [];
   const expectedUrl = `https://dn-people.com/blog/${slug}/`;
@@ -240,6 +242,9 @@ const validateArticle = ({
       errors.push(`official source link must use target=_blank and rel=noopener: ${href}`);
   }
 
+  const productLinks = validateProductLinks(html, slug, productLinkConfig);
+  errors.push(...productLinks.errors);
+
   const hrefs = [...html.matchAll(/<a\b[^>]*>/gi)].map((match) => getAttribute(match[0], "href"));
   if (!hrefs.includes("/blog/")) errors.push("blog-list internal link is missing");
   if (!hrefs.some((href) => /^\/blog\/[a-z0-9-]+\/$/.test(href || "") && href !== `/blog/${slug}/`))
@@ -254,6 +259,7 @@ const validateArticle = ({
       faqCount: faqItems.length,
       headline,
       inlineImageSources,
+      productKeys: productLinks.productKeys,
       questionHeadingCount: questionHeadings.length,
     },
   };
