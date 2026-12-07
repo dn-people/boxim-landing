@@ -42,3 +42,5 @@
 - [티다이렉트 네이버페이 지급 조건, 다이렉트5G 48 기준](https://dn-people.com/blog/t-direct-naverpay-guide/): 요금제 구간별 네이버페이 금액, SKT 혜택과 동네방네 추가분의 지급 조건·시점, 쿠폰 등록 방법
 - [SKT 라이트39 요금제 혜택 정리](https://dn-people.com/blog/skt-light39-usim-benefit/): 신규가입 혜택 네이버페이와 A1 PRO 폴더폰 중 선택 기준, 회선 유지·선택약정 조건, 표준요금제 변경
 - [초등학생 핸드폰 요금제 고르는 법](https://dn-people.com/blog/kids-phone-plan-guide/): 보유 기기, 나이, 데이터량 순서로 아이 첫 유심 요금제를 고르는 기준과 ZEM플랜 요금 비교
+- [SKT 라이트39 요금제로 A1 PRO 폴더폰 받는 법](https://dn-people.com/blog/foldphone-skt-light39-plan/): 효도폰·세컨폰용 폴더폰과 새 번호를 라이트39 신규 개통으로 함께 준비하는 순서, 표준요금제 변경·회선 유지 조건
+- [공기계 유심 개통 방법](https://dn-people.com/blog/unlocked-phone-usim-zem-plan/): 집에 있는 공기계에 유심만 새 번호로 개통해 아이 첫 폰으로 쓰는 순서와 공기계 확인 항목, ZEM플랜 3종 요금·혜택 조건
