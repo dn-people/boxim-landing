@@ -122,8 +122,8 @@
         }
       },
       "D": {
-        "description": "이미 있는 /rental 링크에 UTM만 추가 (홈 링크는 그대로 둔다)",
-        "replaceHomeLinks": false,
+        "description": "/rental 링크에 UTM 추가, dnbn.co.kr 홈 CTA도 /rental로 교체 (2026-12-07 대표 승인)",
+        "replaceHomeLinks": true,
         "posts": {
           "air-conditioner-subscription-check": "rental",
           "air-purifier-rental-cost": "rental",
