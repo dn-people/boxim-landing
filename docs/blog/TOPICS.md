@@ -7,6 +7,7 @@
 ## 발행됨
 | 날짜 | slug | 제목 | 타깃 키워드 | 검색 의도 | 카테고리 |
 |---|---|---|---|---|---|
+| 2026-12-09 | lightwave-oven-care-check | 광파오븐 구독 전 스팀 케어와 방문 주기 확인 | 광파오븐 구독 스팀 케어, 광파오븐 마이카 시트 교체, 광파오븐 방문 주기 | 조리 후 직접 닦는 곳과 정기 방문의 부품 관리 범위를 구분하고 6개월·12개월 주기와 같은 계약기간의 총 납부액을 비교 | rental |
 | 2026-12-08 | college-youth-plan-guide | 대학생 요금제 추천, 0청년 다이렉트 고르는 법 | 대학생 요금제 추천 | 만 34세 이하 대학생이 데이터 사용량과 휴대폰 조건에 맞춰 0 청년 다이렉트 요금제를 고르고, 42·48의 네이버페이 금액과 가입 순서를 확인 | buying-guides |
 | 2026-12-08 | skt-usim-signup-gift-naverpay | SKT 유심 개통 사은품과 네이버페이, 요금제별 총정리 | 유심 개통 사은품, 유심 신규가입 사은품, 유심 개통 네이버페이, 유심 네이버페이, skt 유심 네이버페이 | SKT 유심을 개통할 때 받는 사은품을 요금제별 금액·가입 유형·받는 시점으로 한 번에 비교하고 신청 순서를 확인 | buying-guides |
 | 2026-12-08 | senior-low-cost-plan | 어르신 저가 요금제 고르는 법, 통화 위주 부모님 폰 | 어르신 저가 요금제, 부모님 효도폰 유심 | 통화 위주 부모님 폰을 고를 때 통화량·데이터·할인 뒤 요금과 효도폰 유심 호환을 확인하고, 새 번호가 필요하면 라이트39와 폴더폰 혜택을 비교 | buying-guides |
@@ -121,7 +122,7 @@
 | buying-guides | 알뜰폰 유심 배송 뒤 미개통 취소 전 확인할 조건 | 유심 수령 뒤 취소·비용·개통 상태 점검 | 알뜰폰허브 요금제 상세 안내 |
 | carrier-issues | 해외 장기정지 중 인증 문자 수신 조건 확인 | 해외 체류 중 국내 번호가 필요한 이용자가 SMS 본인확인·PASS·ARS의 지원 여부와 귀국 전 해제 절차를 비교 | KT 해외 장기 체류 공식 안내 https://globalroaming.kt.com/info/all |
 | rental | 무선청소기 구독 전 배터리 추가 제공과 회수 세척 확인 | 스틱형 무선청소기 구입 시 받은 배터리와 계약 중 추가 제공 시점을 구분하고 회수 중 청소기 이용 공백을 비교 | LG전자 2026년 11월 공식 카탈로그 코드제로 무선청소기 회수 관리 https://www.lge.co.kr/kr/ebook/2026/november/mart/mart/catImage/665/20261112_mart_catalogue.pdf#page=119 |
-| rental | 광파오븐 구독 전 스팀 케어와 부품 교체 확인 | 조리 후 직접 닦는 범위와 계약 기간 내 스팀 케어·마이카 시트 교체 시점을 모델별로 대조 | LG전자 MLJ32EWSO 구독 상세 https://www.lge.co.kr/product/care-solutions/microwaves-and-ovens/mlj32ewso?dpType=careTab |
+| rental | 신발관리기 구독 전 향기시트·급배수통 배송 확인 | LG 슈케어에서 정기배송으로 받는 향기시트와 36개월 차 물통 배송을 구분하고 자가관리 범위를 비교 | LG전자 SS4RHS60E 구독 상세 https://www.lge.co.kr/product/care-solutions/shoe-care/ss4rhs60e?dpType=careTab |
 | product-reviews | 갤럭시 XR 처방 렌즈와 체험 조건 사양 기반 리뷰 | 안경 사용자에게 필요한 별도 처방 렌즈와 체험 전 확인할 조건을 공식 안내에 따라 구분 | 삼성전자 갤럭시 XR 액세서리 및 처방 렌즈 https://www.samsung.com/sec/xr/galaxy-xr/galaxy-xr/accessories/ |
 | product-reviews | 갤럭시 북6 울트라 내장·외장 그래픽 사양 기반 리뷰 | 같은 16형 울트라에서 전용 그래픽 메모리가 필요한 앱을 기준으로 GPU 탑재 여부와 100W·140W 어댑터 사양을 대조 | 삼성전자 내장형 https://www.samsung.com/sec/support/model/NT960UJG-KC72Y/ 및 외장형 https://www.samsung.com/sec/support/model/NT960UJH-XC94Y/ |
 | buying-guides | 가정용 인터넷 100메가·500메가 선택 기준 | 가정 내 여러 기기의 동시 사용, 최대 속도 표시와 공유기·유선 연결을 확인해 속도 등급을 결정 | KT 요고 인터넷 공식 요금·공유기 안내 https://product.kt.com/wDic/productDetail.do?ItemCode=1676 |
