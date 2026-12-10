@@ -5,8 +5,15 @@
     <link>https://dn-people.com/blog/</link>
     <description>스마트폰 구매, 요금제, 번호이동을 이해하기 쉽게 설명하는 동네방네 공식 가이드</description>
     <language>ko-KR</language>
-    <lastBuildDate>Thu, 10 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 09:00:00 +0900</lastBuildDate>
     <atom:link href="https://dn-people.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>아이폰 사진 공유 전에 위치 정보 빼는 방법</title>
+      <link>https://dn-people.com/blog/iphone-photo-location-sharing/</link>
+      <guid isPermaLink="true">https://dn-people.com/blog/iphone-photo-location-sharing/</guid>
+      <description>아이폰 사진을 보낼 때 촬영 위치를 빼는 방법과 보관함 사진의 위치 삭제, 새 사진에 위치를 저장하지 않는 설정을 정리합니다. 핸드폰 살 땐 동네방네 dnbn.co.kr</description>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>KT 해외 장기정지 중 인증 문자를 받을 수 있나요?</title>
       <link>https://dn-people.com/blog/kt-long-stay-sms-check/</link>
