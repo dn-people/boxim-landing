@@ -8,9 +8,15 @@
   </url>
   <url>
     <loc>https://dn-people.com/blog/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dn-people.com/blog/kt-long-stay-sms-check/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dn-people.com/blog/lightwave-oven-care-check/</loc>
