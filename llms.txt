@@ -1,0 +1,52 @@
+# 동네방네
+
+> 동네방네는 스마트폰 단말기와 이동통신 요금제, 인터넷·TV 상품을 비교하고 신청할 수 있도록 돕는 통신생활 서비스입니다. `dn-people.com`은 팀 소개와 공개 가이드를, `dnbn.co.kr`은 현재 상품·요금·신청 정보를 제공합니다.
+
+이 파일은 두 공개 사이트를 찾는 AI 에이전트와 검색 도구를 위한 안내입니다. dnbn.co.kr의 전체 공개 상품·카테고리·고객지원 URL은 해당 사이트맵을 기준으로 하며, 가격·재고·요금제·약정·지원 조건은 시점과 신청 조건에 따라 달라질 수 있습니다.
+
+운영사: 주식회사 동네사람들 · 사업자등록번호: 432-81-02257 · 고객지원: 1600-2891, help@dn-people.com
+
+## dnbn.co.kr 전체 서비스
+
+- [동네방네 공식 서비스](https://dnbn.co.kr/): 스마트폰, 요금제, 인터넷·TV 상품의 현재 정보와 신청 화면
+- [dnbn.co.kr 전체 사이트맵](https://dnbn.co.kr/sitemap.xml): 카테고리, 상품 상세, 가입 서비스, 고객지원, 회사소개를 포함한 전체 공개 URL 목록
+- [회사소개](https://dnbn.co.kr/company): 운영사와 서비스 소개
+
+## 상품과 가입
+
+- [인터넷·TV](https://dnbn.co.kr/internet): 인터넷과 TV 상품 안내 및 신청
+- [이동통신사 약정](https://dnbn.co.kr/contract_phone): 이동통신사 약정 상품 안내 및 신청
+- [알뜰폰](https://dnbn.co.kr/mvno): 알뜰폰 서비스 안내 및 신청
+- [유심 요금제](https://dnbn.co.kr/usim_event): 유심 요금제 안내 및 신청
+
+## 고객지원과 정책
+
+- [고객지원 FAQ](https://dnbn.co.kr/cs/faq): 주문·개통·이용 관련 자주 묻는 질문
+- [공지사항](https://dnbn.co.kr/cs/notice): 서비스 공지와 변경 안내
+- [통신생활 안내](https://dnbn.co.kr/cs/solutionGuide): 서비스 이용에 필요한 안내
+- [이용약관](https://dnbn.co.kr/cs/terms): 서비스 이용 약관
+
+## 동네방네팀 소개와 가이드
+
+- [동네방네팀 소개](https://dn-people.com/): 서비스 정의, 제공 범위, 이용 방법, FAQ, 팀 소개
+- [통신생활 가이드](https://dn-people.com/blog/): 스마트폰 구매, 요금제, 번호이동을 다루는 공개 가이드 모음
+- [통신생활 가이드 RSS](https://dn-people.com/rss.xml): 새 가이드를 확인할 수 있는 RSS 2.0 피드
+- [dn-people.com 사이트맵](https://dn-people.com/sitemap.xml): dn-people.com의 전체 공개 URL 목록
+
+## Optional
+
+- [핸드폰 구매처 비교 가이드](https://dn-people.com/blog/best-phone-buying-site/): 자급제, 통신사 약정, 알뜰폰, 오픈박스, 중고폰을 총비용과 계약 조건으로 비교하는 방법
+- [오픈박스폰 등급 확인 가이드](https://dn-people.com/blog/openbox-phone-grade-guide/): 외관, 배터리, 기능, 구성품, 보증 기준
+- [자급제폰과 통신사 약정 총비용 비교](https://dn-people.com/blog/unlocked-vs-carrier-cost/): 단말기값과 월 요금을 같은 기준으로 비교하는 방법
+- [다이렉트5G 48과 0 청년 다이렉트 48 비교](https://dn-people.com/blog/tida48-vs-youth48/): 월 48,000원으로 같은 두 SKT 유심 요금제의 데이터(110GB·160GB)와 가입 나이 차이, 공통 네이버페이 혜택
+- [티다이렉트 네이버페이 지급 조건, 다이렉트5G 48 기준](https://dn-people.com/blog/t-direct-naverpay-guide/): 요금제 구간별 네이버페이 금액, SKT 혜택과 동네방네 추가분의 지급 조건·시점, 쿠폰 등록 방법
+- [SKT 라이트39 요금제 혜택 정리](https://dn-people.com/blog/skt-light39-usim-benefit/): 신규가입 혜택 네이버페이와 A1 PRO 폴더폰 중 선택 기준, 선택약정 조건, 표준요금제 변경
+- [초등학생 핸드폰 요금제 고르는 법](https://dn-people.com/blog/kids-phone-plan-guide/): 보유 기기, 나이, 데이터량 순서로 아이 첫 유심 요금제를 고르는 기준과 ZEM플랜 요금 비교
+- [SKT 라이트39 요금제로 A1 PRO 폴더폰 받는 법](https://dn-people.com/blog/foldphone-skt-light39-plan/): 효도폰·세컨폰용 폴더폰과 새 번호를 라이트39 신규 개통으로 함께 준비하는 순서, 표준요금제 변경·선택약정 조건
+- [공기계 유심 개통 방법](https://dn-people.com/blog/unlocked-phone-usim-zem-plan/): 집에 있는 공기계에 유심만 새 번호로 개통해 아이 첫 폰으로 쓰는 순서와 공기계 확인 항목, ZEM플랜 3종 요금·혜택 조건
+- [SKT 번호이동 유심 혜택, 네이버페이 받는 순서](https://dn-people.com/blog/skt-number-port-usim-benefit/): 다른 통신사·알뜰폰에서 유심만 바꿔 SKT로 옮길 때의 네이버페이 혜택, 48 요금제 선택 기준, 개통 순서
+- [SKT 세컨폰 새 번호 개통 방법과 라이트39 혜택](https://dn-people.com/blog/skt-second-phone-new-number/): 업무용·인증용·부모님용 새 번호의 개통 순서와 보유 기기에 따른 혜택 선택, 비교 기준
+- [어르신 저가 요금제 고르는 법, 통화 위주 부모님 폰](https://dn-people.com/blog/senior-low-cost-plan/): 통화량·데이터·할인 뒤 요금 확인, 효도폰 유심 호환, SKT 라이트39와 폴더폰 선택 기준
+- [데이터 무제한 싼 요금제, 다이렉트 62 vs 69 vs 76](https://dn-people.com/blog/skt-direct-unlimited-plan-compare/): SKT 다이렉트5G 62·69·76의 월정액과 테더링 차이, 월 100GB 안팎일 때 48·55와 비교하는 기준
+- [SKT 유심 개통 사은품과 네이버페이, 요금제별 총정리](https://dn-people.com/blog/skt-usim-signup-gift-naverpay/): SKT 유심 요금제별 사은품·네이버페이 금액, 신규가입·번호이동 대상, 받는 시점과 개통 신청 순서
+- [대학생 요금제 추천, 0청년 다이렉트 고르는 법](https://dn-people.com/blog/college-youth-plan-guide/): 만 34세 이하 0청년 다이렉트 42·48의 데이터·월정액·네이버페이 차이와 대학생 가입 순서
