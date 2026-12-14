@@ -7,6 +7,7 @@
 ## 발행됨
 | 날짜 | slug | 제목 | 타깃 키워드 | 검색 의도 | 카테고리 |
 |---|---|---|---|---|---|
+| 2026-12-14 | shoe-care-supply-check | LG 슈케어 구독 전 향기시트와 물통 배송 확인 | LG 슈케어 구독, 슈케어 향기시트 배송, 슈케어 36개월 물통 | 신발관리기 구독에서 향기시트 첫 배송·반복 간격과 36개월 차 물통 배송을 대조하고 방문 없는 자가관리의 범위와 계약 조건을 확인 | rental |
 | 2026-12-11 | iphone-photo-location-sharing | 아이폰 사진 공유 전에 위치 정보 빼는 방법 | 아이폰 사진 위치 정보 제거, 아이폰 사진 위치 끄고 공유, 아이폰 카메라 위치 권한 | 이번 공유에서만 촬영 위치를 제외하는 설정, 보관함 사진 위치 편집, 이후 기본 카메라의 위치 수집 중단을 상황별로 선택 | it-tech |
 | 2026-12-10 | kt-long-stay-sms-check | KT 해외 장기정지 중 인증 문자를 받을 수 있나요? | KT 해외 장기정지 문자 수신, 해외 장기정지 본인인증, KT 장기정지 PASS 인증 | KT 해외 체류 중 문자 수신·문자 본인인증 가능 여부와 PASS 앱·ARS 제한을 비교하고 이용 전환과 귀국 해제를 확인 | carrier-issues |
 | 2026-12-09 | lightwave-oven-care-check | 광파오븐 구독 전 스팀 케어와 방문 주기 확인 | 광파오븐 구독 스팀 케어, 광파오븐 마이카 시트 교체, 광파오븐 방문 주기 | 조리 후 직접 닦는 곳과 정기 방문의 부품 관리 범위를 구분하고 6개월·12개월 주기와 같은 계약기간의 총 납부액을 비교 | rental |
@@ -124,7 +125,7 @@
 | buying-guides | 알뜰폰 유심 배송 뒤 미개통 취소 전 확인할 조건 | 유심 수령 뒤 취소·비용·개통 상태 점검 | 알뜰폰허브 요금제 상세 안내 |
 | carrier-issues | 부모 명의 휴대폰을 실제 이용자 명의로 바꾸기 전 확인할 조건 | 번호를 계속 쓰는 가족이 이동전화 명의변경 가능 범위와 방문·온라인 준비물, 결합 회선에 필요한 후속 확인을 구분 | KT 이동전화 명의변경 FAQ https://ermsweb.kt.com/mobile/faq/faqList.do?qnaId=KNOW0000270122 및 T world 휴대폰 가입·변경 https://m.tworld.co.kr/customer/svc-info/service/detail?code=C00015 |
 | rental | 무선청소기 구독 전 배터리 추가 제공과 회수 세척 확인 | 스틱형 무선청소기 구입 시 받은 배터리와 계약 중 추가 제공 시점을 구분하고 회수 중 청소기 이용 공백을 비교 | LG전자 2026년 11월 공식 카탈로그 코드제로 무선청소기 회수 관리 https://www.lge.co.kr/kr/ebook/2026/november/mart/mart/catImage/665/20261112_mart_catalogue.pdf#page=119 |
-| rental | 신발관리기 구독 전 향기시트·급배수통 배송 확인 | LG 슈케어에서 정기배송으로 받는 향기시트와 36개월 차 물통 배송을 구분하고 자가관리 범위를 비교 | LG전자 SS4RHS60E 구독 상세 https://www.lge.co.kr/product/care-solutions/shoe-care/ss4rhs60e?dpType=careTab |
+| rental | 이동식 TV 구독 전 배터리 점검·교체 확인 | 스탠바이미 2의 배터리 점검·교체 서비스와 구성품 범위를 계약 옵션별로 구분 | LG전자 스탠바이미 2 27LX6TPGA 구독 상세 https://www.lge.co.kr/product/care-solutions/stan-by-me/27lx6tpga?dpType=careTab&sKwd=%2C2Me&sRank=3&sTab=unit_subscribe_list |
 | product-reviews | 갤럭시 XR 처방 렌즈와 체험 조건 사양 기반 리뷰 | 안경 사용자에게 필요한 별도 처방 렌즈와 체험 전 확인할 조건을 공식 안내에 따라 구분 | 삼성전자 갤럭시 XR 액세서리 및 처방 렌즈 https://www.samsung.com/sec/xr/galaxy-xr/galaxy-xr/accessories/ |
 | product-reviews | 갤럭시 북6 울트라 내장·외장 그래픽 사양 기반 리뷰 | 같은 16형 울트라에서 전용 그래픽 메모리가 필요한 앱을 기준으로 GPU 탑재 여부와 100W·140W 어댑터 사양을 대조 | 삼성전자 내장형 https://www.samsung.com/sec/support/model/NT960UJG-KC72Y/ 및 외장형 https://www.samsung.com/sec/support/model/NT960UJH-XC94Y/ |
 | buying-guides | 가정용 인터넷 100메가·500메가 선택 기준 | 가정 내 여러 기기의 동시 사용, 최대 속도 표시와 공유기·유선 연결을 확인해 속도 등급을 결정 | KT 요고 인터넷 공식 요금·공유기 안내 https://product.kt.com/wDic/productDetail.do?ItemCode=1676 |
