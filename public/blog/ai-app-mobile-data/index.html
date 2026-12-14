@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="naver-site-verification" content="3ab1a497379001d9320806e44c95453a592db3b2" />
+    <title>밖에서 AI 앱 쓰면 데이터 얼마나 들까요? | 동네방네</title>
+    <meta name="description" content="ChatGPT·제미나이의 글·음성·영상 작업 후 아이폰과 갤럭시에서 모바일 데이터 차이를 확인하고 핫스팟 한도를 살펴보세요. 핸드폰 살 땐 동네방네 dnbn.co.kr" />
+    <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
+    <meta name="dnbn:category" content="it-tech" />
+    <link rel="canonical" href="https://dn-people.com/blog/ai-app-mobile-data/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content="동네방네" />
+    <meta property="og:title" content="밖에서 AI 앱 쓰면 데이터 얼마나 들까요? | 동네방네" />
+    <meta property="og:description" content="ChatGPT·제미나이의 글·음성·영상 작업 후 아이폰과 갤럭시에서 모바일 데이터 차이를 확인하고 핫스팟 한도를 살펴보세요. 핸드폰 살 땐 동네방네 dnbn.co.kr" />
+    <meta property="og:url" content="https://dn-people.com/blog/ai-app-mobile-data/" />
+    <meta property="og:image" content="https://dn-people.com/blog/assets/ai-app-mobile-data.png" />
+    <meta property="article:published_time" content="2026-12-14" />
+    <meta property="article:modified_time" content="2026-12-14" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="밖에서 AI 앱 쓰면 데이터 얼마나 들까요? | 동네방네" />
+    <meta name="twitter:description" content="ChatGPT·제미나이의 글·음성·영상 작업 후 아이폰과 갤럭시에서 모바일 데이터 차이를 확인하고 핫스팟 한도를 살펴보세요. 핸드폰 살 땐 동네방네 dnbn.co.kr" />
+    <meta name="twitter:image" content="https://dn-people.com/blog/assets/ai-app-mobile-data.png" />
+    <link rel="icon" href="/favicon.ico" />
+    <link
+      rel="stylesheet"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"
+    />
+    <style>
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#111827;background:#fff;line-height:1.75;word-break:keep-all}
+      a{color:#0159fb;text-decoration:underline;text-underline-offset:3px}
+      .site-header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid #e5e7eb}
+      .header-inner{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+      .brand{font-size:20px;font-weight:900;letter-spacing:0;color:#111827;text-decoration:none}
+      .nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+      .nav a{display:flex;align-items:center;justify-content:center;padding:10px 12px;border-radius:4px;font-size:15px;line-height:1;font-weight:800;color:#6b7280;text-decoration:none}
+      .nav a.active{background:#3b82f6;color:#fff}
+      .article-wrap{max-width:900px;margin:0 auto;padding:52px 20px 80px}
+      .breadcrumb{display:flex;gap:8px;align-items:center;margin-bottom:22px;color:#6b7280;font-size:15px;font-weight:700}
+      .breadcrumb a{color:#6b7280;text-decoration:none}
+      h1{font-size:40px;line-height:1.32;margin:0 0 16px;font-weight:900;color:#111827;letter-spacing:0}
+      .post-meta{margin:0 0 26px;color:#6b7280;font-size:15px;font-weight:700}
+      .hero-image{display:block;width:100%;height:auto;border-radius:8px;margin:0 auto 30px}
+      .article-figure{margin:28px 0 30px}
+      .article-inline-image{display:block;width:100%;height:auto;border-radius:8px}
+      h2{font-size:25px;line-height:1.45;margin:46px 0 16px;font-weight:900;color:#0159fb;letter-spacing:0}
+      h3{font-size:19px;line-height:1.5;margin:24px 0 10px;font-weight:900;color:#111827;letter-spacing:0}
+      p{font-size:17px;margin:0 0 16px}
+      ul,ol{margin:0 0 20px 22px;padding:0}
+      li{font-size:17px;margin:6px 0}
+      .summary-box{background:#f5f8ff;border-left:5px solid #0159fb;padding:18px 20px;margin:0 0 32px}
+      .note-box{background:#fafafa;border:1px solid #e6eaf2;border-radius:8px;padding:18px 20px;margin:24px 0}
+      .table-scroll{width:100%;overflow-x:auto;margin:18px 0 28px}
+      table{width:100%;min-width:680px;border-collapse:collapse;border-top:2px solid #0159fb}
+      th,td{font-size:16px;text-align:left;vertical-align:top;border-bottom:1px solid #e6eaf2;padding:13px 12px}
+      th{background:#f5f8ff;font-weight:900;color:#111827}
+      .check-list{background:#fff;border:1px solid #e6eaf2;border-radius:8px;padding:18px 20px;margin:20px 0 28px}
+      .check-list ol{margin-bottom:0}
+      .faq-item{border-top:1px solid #e6eaf2;padding:18px 0}
+      .faq-item:last-child{border-bottom:1px solid #e6eaf2}
+      .faq-item h3{margin:0 0 8px;color:#0159fb}
+      .source-list{background:#fafafa;border-radius:8px;padding:18px 20px;margin:18px 0 30px}
+      .source-list ul{margin-bottom:0}
+      .brand-cta{background:#0159fb;color:#fff;padding:22px 24px;border-radius:8px;font-size:20px;font-weight:900;text-align:center;margin-top:34px}
+      .brand-cta a{color:#fff;text-decoration:underline}
+      .small{font-size:15px;color:#555}
+      .divider{height:1px;background:#e6eaf2;margin:36px 0}
+      .footer{border-top:1px solid #e5e7eb;background:#fafafa}
+      .footer-inner{max-width:900px;margin:0 auto;padding:24px 20px;color:#6b7280;font-size:14px}
+      @media(max-width:720px){.header-inner{align-items:flex-start;flex-direction:column}.nav{justify-content:flex-start}.article-wrap{padding:36px 18px 64px}h1{font-size:31px}h2{font-size:22px}p,li{font-size:16px}th,td{font-size:15px;padding:11px 10px}.brand-cta{font-size:18px}}
+
+      /* 모바일 하단 탭바 (랜딩 페이지와 동일한 내비게이션) */
+      .bottom-nav{display:none}
+      @media(max-width:1023px){
+        body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+        .header-inner{flex-direction:row;align-items:center}
+        .site-header .nav{display:none}
+        .bottom-nav{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-top:1px solid #e5e7eb;padding-bottom:env(safe-area-inset-bottom,0px)}
+        .bottom-nav ul{display:flex;align-items:stretch;margin:0;padding:0;list-style:none}
+        .bottom-nav li{flex:1;margin:0;font-size:inherit}
+        .site-header .brand{display:flex;align-items:center;min-height:44px}
+        .breadcrumb a{padding:9px 0;margin:-9px 0}
+        .category-button{padding-top:10px}
+        .bottom-nav a{display:flex;height:60px;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;line-height:12px;font-weight:800;color:#6b7280;text-decoration:none}
+        .bottom-nav a.active{color:#2563eb}
+        .bottom-nav .icon{display:flex;height:28px;width:40px;align-items:center;justify-content:center;border-radius:9999px}
+        .bottom-nav a.active .icon{background:#eff6ff}
+      }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "@id": "https://dn-people.com/blog/ai-app-mobile-data/#article",
+            "headline": "밖에서 AI 앱 쓰면 데이터 얼마나 들까요?",
+            "description": "ChatGPT·제미나이의 글·음성·영상 작업 후 아이폰과 갤럭시에서 모바일 데이터 차이를 확인하고 핫스팟 한도를 살펴보세요. 핸드폰 살 땐 동네방네 dnbn.co.kr",
+            "inLanguage": "ko-KR",
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "image": "https://dn-people.com/blog/assets/ai-app-mobile-data.png",
+            "articleSection": "IT·테크",
+            "author": {
+              "@type": "Organization",
+              "name": "동네방네",
+              "url": "https://dnbn.co.kr/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "동네방네",
+              "url": "https://dnbn.co.kr/"
+            },
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://dn-people.com/blog/ai-app-mobile-data/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://dn-people.com/blog/ai-app-mobile-data/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "홈",
+                "item": "https://dn-people.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "블로그",
+                "item": "https://dn-people.com/blog/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "밖에서 AI 앱 쓰면 데이터 얼마나 들까요?",
+                "item": "https://dn-people.com/blog/ai-app-mobile-data/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://dn-people.com/blog/ai-app-mobile-data/#faq",
+            "inLanguage": "ko-KR",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "ChatGPT를 10분 쓰면 데이터가 몇 MB인가요?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "어떤 기능을 켰는지와 주고받는 내용에 따라 사용량이 달라집니다. 같은 휴대폰에서 텍스트나 음성 등 작업 하나를 골라 사용 전후 앱별 모바일 데이터 차이를 보세요."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "아이폰에서 AI 앱 데이터 사용량을 확인하려면 통계를 초기화해야 하나요?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "초기화 없이도 비교할 수 있습니다. 설정의 셀룰러 앱 목록에서 같은 통계 기간의 사용 전·후 값을 기록해 뺍니다."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "6.3 Astra를 쓰면 모바일 음성 대화도 같은 모델인가요?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "OpenAI는 GPT‑6.3 Astra의 오디오·영상 파일 분석을 ChatGPT Work와 Codex에서 안내합니다. ChatGPT 모바일 음성 대화의 기본은 GPT-Live이며, 사용하는 기능과 계정에 따라 지원 범위가 다릅니다."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "첨부할 영상 파일의 크기가 곧 모바일 데이터 사용량인가요?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "파일 크기는 전송할 자료의 규모를 확인하는 기준입니다. 재전송이나 답변의 이미지 표시도 데이터에 영향을 줄 수 있어 사용 전후 앱 누적값의 차이를 따로 확인하세요."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "핫스팟으로 노트북에서 AI를 쓰면 어느 한도를 확인해야 하나요?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "가입한 상품의 기본 제공량과 테더링·공유 한도를 확인하세요. 예를 들어 SKT 다이렉트5G 48은 기본 데이터 110GB와 테더링·공유 통합 한도 48GB를 안내합니다."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/"><img src="/logo-dnbn.svg" alt="동네방네" style="height:24px;width:auto;display:block" /></a>
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="/#hero-section">홈</a>
+          <a href="/#intro-section">소개</a>
+          <a href="/#dnbn-section">회사</a>
+          <a href="/#review-section">후기</a>
+          <a class="active" href="/blog/">블로그</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="article-wrap">
+      <div class="breadcrumb">
+        <a href="/">홈</a>
+        <span>/</span>
+        <a href="/blog/">블로그</a>
+      </div>
+
+      <article>
+        <h1>밖에서 AI 앱 쓰면 데이터 얼마나 들까요?</h1>
+        <p class="post-meta">
+          2026년 12월 14일 ·
+          <a href="/blog/?category=it-tech">IT·테크</a>
+        </p>
+
+        <img
+          class="hero-image"
+          src="https://dn-people.com/blog/assets/ai-app-mobile-data.png"
+          alt="야외 버스 정류장에서 음성 파형을 표시한 스마트폰을 들고 있고 벤치 위에 이어폰과 가방이 놓여 있습니다."
+          loading="lazy"
+        />
+
+        <div class="summary-box">
+          <p><strong>요약 답변</strong></p>
+          <p>밖에서 AI 앱을 쓸 때는 텍스트, 음성 대화, 사진·영상 첨부를 나눠 사용 전후 모바일 데이터 차이를 보세요. 아이폰과 갤럭시에서 앱별로 확인할 수 있고, 노트북 핫스팟은 통신사의 테더링 한도도 봐야 합니다.</p>
+          <p class="small">기준일: 2026년 12월 14일</p>
+        </div>
+
+        <h2>밖에서 AI 앱을 쓰면 데이터가 얼마나 드나요?</h2>
+        <p>채팅을 몇 번 했는지보다 어떤 작업을 했는지 나눠야 밖에서 모바일 데이터를 얼마나 쓰는지 가늠할 수 있습니다.</p>
+        <p>길에서 들은 내용을 텍스트로 정리할 때와 이어폰을 끼고 AI와 계속 말할 때는 앱이 주고받는 정보가 다릅니다. 여기에 현장에서 찍은 영상을 첨부하거나 카메라를 켜면 파일 크기나 연결 시간이 중요해집니다. 아래 표는 2026년 12월 기준 각 기능에서 무엇을 기록할지 정리한 것입니다.</p>
+        <div class="table-scroll" role="region" aria-label="AI 앱 기능별 데이터 확인 항목" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">사용 상황</th><th scope="col">기록할 항목</th><th scope="col">비교하기 좋은 방법</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">텍스트 질문과 답변</th><td>질문 횟수, 답변 길이, 첨부 여부</td><td>이미지와 파일 없이 평소처럼 몇 번 질문합니다.</td></tr>
+              <tr><th scope="row">실시간 음성 대화</th><td>전체 대화 시간, 카메라·화면 공유 여부</td><td>카메라를 끄고 같은 시간 동안 대화합니다.</td></tr>
+              <tr><th scope="row">사진·영상 파일 첨부</th><td>파일 크기, 첨부 개수, 결과 다운로드 여부</td><td>크기를 확인한 파일 하나의 전후 사용량을 봅니다.</td></tr>
+              <tr><th scope="row">실시간 카메라·화면 공유</th><td>공유 시간과 함께 사용한 기능</td><td>음성만 쓴 경우와 별도로 기록합니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>같은 앱도 한 줄을 묻는 채팅과 사진이 포함된 답변을 보는 채팅은 사용량이 달라질 수 있습니다. 통계에 표시되는 단위가 거칠면 짧은 작업을 몇 차례 반복한 뒤 합계를 보는 편이 비교하기 쉽습니다.</p>
+
+        <h2>6.3 Astra 파일 분석과 모바일 음성 대화는 어떻게 다른가요?</h2>
+        <p>GPT‑6.3 Astra의 파일 분석은 녹음이나 영상을 첨부하고, 모바일 음성 대화는 앱에서 말을 주고받는 동안 연결합니다.</p>
+        <p>OpenAI는 12월 11일자 출시 노트에서 ChatGPT Work와 Codex의 GPT‑6.3 Astra 오디오·영상 분석을 안내했습니다. 사용 가능 여부는 계정, 앱, 워크스페이스 설정 등에 따라 달라질 수 있으니 실제로 쓰는 화면에서 모델과 첨부 옵션을 확인하세요.</p>
+        <p>ChatGPT 모바일 음성 대화의 기본은 GPT-Live로 안내됩니다. 제미나이도 Gemini Live에서 음성 대화와 카메라·화면 공유를 지원합니다. 데이터가 얼마나 드는지 비교할 때는 모델 이름과 함께 텍스트, 음성, 카메라 중 어떤 기능을 켰는지 적어 두세요.</p>
+
+        <h2>아이폰과 갤럭시에서 앱별 사용량은 어디서 보나요?</h2>
+        <p>아이폰은 설정의 셀룰러 메뉴에서, 갤럭시는 연결의 모바일 데이터 사용량에서 해당 AI 앱의 누적 사용량을 확인할 수 있습니다.</p>
+        <ul>
+          <li><strong>아이폰</strong>은 설정에서 ‘셀룰러’로 들어가 앱 목록에서 ChatGPT나 제미나이를 찾습니다. 목록이 접혀 있으면 ‘모두 보기’를 확인하세요.</li>
+          <li><strong>갤럭시</strong>는 설정에서 ‘연결’, ‘데이터 사용’, ‘모바일 데이터 사용량’ 순서로 들어가 앱을 찾습니다. 기종이나 소프트웨어에 따라 메뉴 표현이 달라질 수 있습니다.</li>
+        </ul>
+        <p>앱을 브라우저로 열고 썼다면 같은 방식으로 브라우저의 누적값을 확인합니다. 그 수치에는 다른 웹페이지에서 쓴 데이터도 잡힐 수 있으므로 확인하는 동안에는 AI 서비스가 열린 탭만 사용하는 편이 구분하기 쉽습니다. 요금제 잔여량은 통신사 앱이나 요금 조회에서 함께 확인하세요.</p>
+        <figure class="article-figure">
+          <img class="article-inline-image" src="/blog/assets/ai-app-mobile-data-settings.png" alt="테이블 위 두 스마트폰의 앱별 데이터를 나타낸 막대 중 하나를 손가락으로 가리키고 있습니다." width="1200" height="675" loading="lazy" />
+          <figcaption class="small">앱별 사용량을 비교하는 장면을 담은 설명 이미지입니다.</figcaption>
+        </figure>
+
+        <h2>평소 하던 작업의 데이터만 어떻게 확인하나요?</h2>
+        <p>와이파이를 끈 뒤 앱의 모바일 데이터 누적값을 먼저 적고, 확인할 작업 하나를 마친 직후 같은 화면의 숫자를 다시 보세요.</p>
+        <div class="check-list">
+          <ol>
+            <li>국내 모바일 데이터에 연결하고 듀얼 SIM이라면 측정할 회선을 확인합니다.</li>
+            <li>앱별 누적값을 캡처하고 질문 몇 번, 음성 5분, 사진 한 장처럼 기록할 작업을 정합니다.</li>
+            <li>고른 작업을 마친 뒤 같은 통계 기간의 앱별 누적값을 다시 열어 처음 적은 수치를 뺍니다.</li>
+            <li>파일 크기, 대화 시간, 카메라 사용 여부를 함께 기록하고 다른 작업도 같은 방법으로 비교합니다.</li>
+          </ol>
+        </div>
+        <p>예를 들어 사용 전 화면에 200MB, 사용 후 화면에 216MB가 표시됐다면 그 구간에서 앱에 잡힌 차이는 16MB입니다. 계산 방법을 설명하기 위한 숫자입니다. 통계를 초기화할 필요 없이 같은 기간의 전후 수치를 비교하면 됩니다. 앱의 백그라운드 사용량도 잡힐 수 있으므로 비슷한 조건에서 반복해 보세요.</p>
+
+        <h2>밖에서 영상을 올릴 때 데이터는 어떻게 아끼나요?</h2>
+        <p>AI에 확인시킬 장면이 정해져 있다면 그 구간만 잘라 내고, 첨부하기 직전에 저장된 파일 크기를 먼저 확인하세요.</p>
+        <p>예를 들어 외근 중 찍은 1분 영상에서 특정 장면만 설명받고 싶다면 필요한 부분을 별도 파일로 저장할 수 있습니다. 영상 설명에 움직임이나 소리가 꼭 필요하지 않은 질문이면 정지 화면 한 장과 질문으로 답을 얻을 수 있는지 확인하세요. 긴 원본이 필요하고 급하지 않다면 신뢰하는 와이파이 환경에서 올릴 수 있습니다.</p>
+        <p>휴대폰에 표시되는 파일 크기는 첨부할 자료의 규모를 판단하는 기준입니다. 실제 모바일 사용량을 보려면 파일 전송을 완료하고 답변이나 관련 미리보기를 확인한 뒤 앱 통계의 증가분을 다시 보세요. 연결이 불안정해 올리기를 다시 시도했다면 그 사실도 같이 적어 두는 편이 좋습니다.</p>
+        <figure class="article-figure">
+          <img class="article-inline-image" src="/blog/assets/ai-app-mobile-data-upload.png" alt="공원 산책로에서 손에 든 스마트폰에 촬영 영상 미리보기와 전송 진행 표시가 보입니다." width="1200" height="675" loading="lazy" />
+          <figcaption class="small">밖에서 촬영한 영상을 휴대폰으로 보내는 상황을 보여주는 설명 이미지입니다.</figcaption>
+        </figure>
+
+        <h2>노트북을 핫스팟으로 쓰면 요금제에서 무엇을 봐야 하나요?</h2>
+        <p>노트북을 휴대폰 핫스팟에 연결해 AI를 쓴다면 통신사에서 기본 데이터와 테더링·공유 통합 한도의 잔여량을 함께 확인하세요.</p>
+        <p>노트북에서 실행한 작업은 휴대폰의 ChatGPT 앱 수치만으로 파악하기 어렵습니다. 연결한 노트북이 파일을 동기화하거나 업데이트를 받으면 함께 데이터를 사용하므로, 영상 전송만 확인하려는 동안에는 다른 큰 전송을 마친 뒤 시작하세요.</p>
+        <p>2026년 12월 기준 SKT 다이렉트5G 48을 예로 들면 기본 데이터는 110GB이고, 테더링과 공유의 통합 한도는 48GB입니다. 핫스팟에 쓴 양은 기본 제공량에서도 차감됩니다. 휴대폰 자체로 하는 채팅이 많은 달과 노트북 테더링이 많은 달을 각각 확인하면 어느 한도를 우선 봐야 할지 판단하기 쉽습니다. 다른 구간이 궁금하다면 <a href="/blog/skt-direct-data-tier/">다이렉트5G 34·38·42·48 비교</a>를 참고하세요.</p>
+
+        <div class="divider"></div>
+
+        <h2>자주 묻는 질문</h2>
+
+        <div class="faq-item">
+          <h3>ChatGPT를 10분 쓰면 데이터가 몇 MB인가요?</h3>
+          <p>어떤 기능을 켰는지와 주고받는 내용에 따라 사용량이 달라집니다. 같은 휴대폰에서 텍스트나 음성 등 작업 하나를 골라 사용 전후 앱별 모바일 데이터 차이를 보세요.</p>
+        </div>
+        <div class="faq-item">
+          <h3>아이폰에서 AI 앱 데이터 사용량을 확인하려면 통계를 초기화해야 하나요?</h3>
+          <p>초기화 없이도 비교할 수 있습니다. 설정의 셀룰러 앱 목록에서 같은 통계 기간의 사용 전·후 값을 기록해 뺍니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>6.3 Astra를 쓰면 모바일 음성 대화도 같은 모델인가요?</h3>
+          <p>OpenAI는 GPT‑6.3 Astra의 오디오·영상 파일 분석을 ChatGPT Work와 Codex에서 안내합니다. ChatGPT 모바일 음성 대화의 기본은 GPT-Live이며, 사용하는 기능과 계정에 따라 지원 범위가 다릅니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>첨부할 영상 파일의 크기가 곧 모바일 데이터 사용량인가요?</h3>
+          <p>파일 크기는 전송할 자료의 규모를 확인하는 기준입니다. 재전송이나 답변의 이미지 표시도 데이터에 영향을 줄 수 있어 사용 전후 앱 누적값의 차이를 따로 확인하세요.</p>
+        </div>
+        <div class="faq-item">
+          <h3>핫스팟으로 노트북에서 AI를 쓰면 어느 한도를 확인해야 하나요?</h3>
+          <p>가입한 상품의 기본 제공량과 테더링·공유 한도를 확인하세요. 예를 들어 SKT 다이렉트5G 48은 기본 데이터 110GB와 테더링·공유 통합 한도 48GB를 안내합니다.</p>
+        </div>
+
+        <h2>참고할 공식 사이트</h2>
+        <div class="source-list">
+          <ul>
+            <li><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener">OpenAI GPT‑6.3 Astra 출시와 오디오·영상 분석 안내</a></li>
+            <li><a href="https://help.openai.com/en/articles/20001274-chatgpt-voice" target="_blank" rel="noopener">OpenAI ChatGPT 음성 대화와 카메라·화면 공유 안내</a></li>
+            <li><a href="https://blog.google/products-and-platforms/products/gemini/gemini-live-camera-how-to/" target="_blank" rel="noopener">Google Gemini Live 카메라와 화면 공유 안내</a></li>
+            <li><a href="https://support.apple.com/ko-kr/guide/iphone/iph3dd5f213/27/ios/27" target="_blank" rel="noopener">Apple 아이폰 앱별 셀룰러 데이터 사용량 확인</a></li>
+            <li><a href="https://www.samsung.com/us/support/answer/ANS10002914/" target="_blank" rel="noopener">삼성전자 갤럭시 앱별 모바일 데이터 사용량 확인</a></li>
+            <li><a href="https://m.tworld.co.kr/product/callplan?prod_id=NA00008098" target="_blank" rel="noopener">SKT 다이렉트5G 48 데이터와 테더링·공유 한도</a></li>
+          </ul>
+        </div>
+
+        <div class="brand-cta">
+          데이터 사용량에 맞춰 SKT 유심 요금제를 살펴보고 싶다면<br />
+          핸드폰 살 땐 동네방네 <a href="https://dnbn.co.kr/mvno/detail/mno-tida-48?utm_source=dnpeople&amp;utm_medium=blog&amp;utm_campaign=tida48&amp;utm_content=ai-app-mobile-data" target="_blank" rel="noopener">dnbn.co.kr에서 SKT 다이렉트5G 48 유심 요금제 보기</a>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">핸드폰 살 땐 동네방네 dnbn.co.kr</div>
+    </footer>
+      <nav class="bottom-nav" aria-label="빠른 이동">
+      <ul>
+        <li><a href="/#hero-section"><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h3.75v-5.5h3.5V21h3.75a1 1 0 0 0 1-1V9.5"/></svg></span>홈</a></li>
+        <li><a href="/#intro-section"><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.75h.01"/></svg></span>소개</a></li>
+        <li><a href="/#dnbn-section"><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 21h17"/><path d="M6 21V4.5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1V21"/><path d="M9.5 8h1.5M13 8h1.5M9.5 12h1.5M13 12h1.5"/><path d="M10.5 21v-4h3v4"/></svg></span>회사</a></li>
+        <li><a href="/#review-section"><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.75 2.6 5.27 5.82.85-4.21 4.1 1 5.8L12 17.03l-5.21 2.74 1-5.8-4.21-4.1 5.82-.85z"/></svg></span>후기</a></li>
+        <li><a class="active" aria-current="true" href="/blog/"><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8L19 8.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M14 3.5v5h5"/><path d="M8.5 13.5h7M8.5 17h4.5"/></svg></span>블로그</a></li>
+      </ul>
+    </nav>
+  </body>
+</html>
