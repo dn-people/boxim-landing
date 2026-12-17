@@ -327,11 +327,24 @@ test("every published article uses exact UTM on dnbn.co.kr product links only", 
 });
 
 test("migrated articles link their assigned product and the migration is idempotent", () => {
+  const midCallouts = JSON.parse(fs.readFileSync(
+    path.join(projectDir, "docs", "blog", "MID_CALLOUT.json"),
+    "utf8",
+  ));
   const counts = {};
   for (const assignment of migrationAssignments(productLinks)) {
     const html = readArticle(assignment.slug);
     const { productKeys } = validateProductLinks(html, assignment.slug, productLinks);
-    assert.deepEqual(productKeys, [assignment.productKey], assignment.slug);
+    const extras = new Set(
+      (midCallouts.variants[midCallouts.posts[assignment.slug]] || {}).products || [],
+    );
+    assert.ok(productKeys.includes(assignment.productKey), assignment.slug);
+    for (const productKey of productKeys) {
+      assert.ok(
+        productKey === assignment.productKey || extras.has(productKey),
+        `${assignment.slug} unexpected product ${productKey}`,
+      );
+    }
     if (assignment.replaceHomeLinks)
       assert.ok(!/<a\b[^>]*href="https:\/\/dnbn\.co\.kr\/"/.test(html), `${assignment.slug} keeps a home link`);
     const reapplied = applyProductLinks(html, { config: productLinks, ...assignment });
@@ -339,6 +352,36 @@ test("migrated articles link their assigned product and the migration is idempot
     counts[assignment.bundle] = (counts[assignment.bundle] || 0) + 1;
   }
   assert.deepEqual(counts, { A: 15, B: 4, C: 13, D: 14 });
+});
+
+test("mid-article product links may use the slug-mid content slot", () => {
+  const slug = "sample-topic-check";
+  const mid = buildProductUrl(productLinks, "tida48", slug, { mid: true });
+  assert.equal(
+    mid,
+    "https://dnbn.co.kr/mvno/detail/mno-tida-48?utm_source=dnpeople&utm_medium=blog&utm_campaign=tida48&utm_content=sample-topic-check-mid",
+  );
+  assert.deepEqual(validateProductLinks(`<a href="${mid.replace(/&/g, "&amp;")}"></a>`, slug, productLinks).errors, []);
+  const wrong = mid.replace("utm_content=sample-topic-check-mid", "utm_content=sample-topic-check-top");
+  assert.equal(validateProductLinks(`<a href="${wrong}"></a>`, slug, productLinks).errors.length, 1);
+});
+
+test("mid callout posts keep one generated box and slug-mid links", () => {
+  const midCallouts = JSON.parse(fs.readFileSync(
+    path.join(projectDir, "docs", "blog", "MID_CALLOUT.json"),
+    "utf8",
+  ));
+  for (const [slug, variantId] of Object.entries(midCallouts.posts)) {
+    const html = readArticle(slug);
+    const blocks = html.match(/<!-- mid-callout:start -->[\s\S]*?<!-- mid-callout:end -->/g) || [];
+    assert.equal(blocks.length, 1, slug);
+    const variant = midCallouts.variants[variantId];
+    for (const productKey of variant.products) {
+      const url = buildProductUrl(productLinks, productKey, slug, { mid: true }).replace(/&/g, "&amp;");
+      assert.ok(blocks[0].includes(url), `${slug} ${productKey}`);
+    }
+    assert.equal((html.match(/utm_content=[^"'&\s]+-mid/g) || []).length, variant.products.length, slug);
+  }
 });
 
 test("product link validation rejects missing, mismatched, and internal UTM", () => {
