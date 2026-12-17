@@ -21,18 +21,18 @@ const productForPath = (config, pathname) => {
     .find(([, product]) => normalizePath(product.path) === normalized)?.[0];
 };
 
-const expectedUtm = (config, productKey, slug) => ({
+const expectedUtm = (config, productKey, slug, options = {}) => ({
   utm_source: config.utm.utm_source,
   utm_medium: config.utm.utm_medium,
   utm_campaign: productKey,
-  utm_content: slug,
+  utm_content: options.mid ? `${slug}-mid` : slug,
 });
 
-const buildProductUrl = (config, productKey, slug) => {
+const buildProductUrl = (config, productKey, slug, options = {}) => {
   const product = config.products[productKey];
   if (!product) throw new Error(`unknown product key: ${productKey}`);
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug || "")) throw new Error(`invalid slug: ${slug}`);
-  const query = Object.entries(expectedUtm(config, productKey, slug))
+  const query = Object.entries(expectedUtm(config, productKey, slug, options))
     .map(([key, value]) => `${key}=${value}`)
     .join("&");
   return `${config.baseUrl}${product.path}?${query}`;
@@ -113,8 +113,12 @@ const validateProductLinks = (html, slug, config = loadProductLinks()) => {
       continue;
     }
     productKeys.add(productKey);
-    if (decoded !== buildProductUrl(config, productKey, slug))
-      errors.push(`product link must equal ${buildProductUrl(config, productKey, slug)} (found ${decoded})`);
+    const allowed = [
+      buildProductUrl(config, productKey, slug),
+      buildProductUrl(config, productKey, slug, { mid: true }),
+    ];
+    if (!allowed.includes(decoded))
+      errors.push(`product link must equal ${allowed[0]} or ${allowed[1]} (found ${decoded})`);
   }
   return { errors, productKeys: [...productKeys] };
 };

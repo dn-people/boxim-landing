@@ -1,0 +1,103 @@
+{
+  "description": "dn-people.com 블로그 본문 중간 안내 상자의 상품 이름·금액·조건. 정적 HTML은 scripts/apply-mid-callouts.js가 이 파일만 읽어 다시 만든다. 12월 혜택이 바뀌면 여기 숫자만 고치고 npm run blog:mid-callout 을 다시 실행한다.",
+  "effectiveUntil": "2026-12-31",
+  "products": {
+    "tida48": {
+      "name": "SKT 다이렉트5G 48 (티다48)",
+      "monthlyFeeWon": 48000,
+      "benefitWon": 20000,
+      "contractLabel": "무약정",
+      "joinLabel": "신규가입·번호이동",
+      "data": "월 110GB + 소진 후 최대 5Mbps"
+    },
+    "youth48": {
+      "name": "0청년 다이렉트 48",
+      "monthlyFeeWon": 48000,
+      "benefitWon": 20000,
+      "contractLabel": "무약정",
+      "joinLabel": "신규가입·번호이동",
+      "ageLabel": "만 34세 이하",
+      "data": "월 160GB + 소진 후 최대 5Mbps"
+    }
+  },
+  "buttonLabels": {
+    "mvno_hub": "유심 요금제 비교"
+  },
+  "fine": [
+    "{{effectiveUntilLabel}}까지예요. 중간에 해지하면 받은 포인트는 반환될 수 있어요. dnbn.co.kr"
+  ],
+  "variants": {
+    "unlocked": {
+      "products": ["tida48", "youth48"],
+      "title": "자급제로 사면 유심만 새로 하면 돼요",
+      "lines": [
+        "동네방네 {{tida48.name}}은 월 {{tida48.monthlyFeeLabel}} {{tida48.contractLabel}}이에요. {{tida48.joinLabel}}만 되고, 네이버페이 {{tida48.benefitLabel}}을 더 받아요.",
+        "{{youth48.ageLabel}}는 {{youth48.name}}도 월 {{youth48.monthlyFeeLabel}} {{youth48.contractLabel}}, {{youth48.joinLabel}}만이고 네이버페이 {{youth48.benefitLabel}}이 같아요."
+      ]
+    },
+    "keep-phone": {
+      "products": ["tida48"],
+      "title": "쓰던 폰 그대로 번호를 옮길 수 있어요",
+      "lines": [
+        "유심기변이나 확정기변이 아니라, 쓰던 폰에 새 유심을 끼워 번호를 옮기는 가입이에요.",
+        "동네방네 {{tida48.name}}은 월 {{tida48.monthlyFeeLabel}} {{tida48.contractLabel}}이고, {{tida48.joinLabel}}만 돼요. 네이버페이 {{tida48.benefitLabel}}을 더 받아요."
+      ]
+    },
+    "mvno-port": {
+      "products": ["mvno_hub", "tida48"],
+      "title": "쓰던 번호로 요금제를 비교해 볼 수 있어요",
+      "lines": [
+        "동네방네에서 유심 요금제를 모아 보고, 조건은 dnbn.co.kr에서 확인하면 돼요.",
+        "{{tida48.name}}은 월 {{tida48.monthlyFeeLabel}} {{tida48.contractLabel}}이고, {{tida48.joinLabel}}만 돼요. 네이버페이 {{tida48.benefitLabel}}을 더 받아요."
+      ]
+    },
+    "contract-end": {
+      "products": ["tida48"],
+      "title": "약정이 끝났다면 무약정도 있어요",
+      "lines": [
+        "동네방네 {{tida48.name}}은 월 {{tida48.monthlyFeeLabel}} {{tida48.contractLabel}}이에요. 선택약정 할인은 안 돼요.",
+        "쓰던 폰으로 {{tida48.joinLabel}}만 되고, 네이버페이 {{tida48.benefitLabel}}을 더 받아요."
+      ]
+    },
+    "data-plan": {
+      "products": ["tida48"],
+      "title": "데이터를 많이 쓰면 48을 보면 돼요",
+      "lines": [
+        "동네방네 {{tida48.name}}은 월 {{tida48.monthlyFeeLabel}} {{tida48.contractLabel}}이고, 데이터는 {{tida48.data}}예요.",
+        "{{tida48.joinLabel}}만 되고, 네이버페이 {{tida48.benefitLabel}}을 더 받아요."
+      ]
+    },
+    "port-fee": {
+      "products": ["tida48"],
+      "title": "번호를 옮기기 전에 무약정 요금도 있어요",
+      "lines": [
+        "동네방네 {{tida48.name}}은 월 {{tida48.monthlyFeeLabel}} {{tida48.contractLabel}}이에요. {{tida48.joinLabel}}만 돼요.",
+        "네이버페이 {{tida48.benefitLabel}}을 더 받아요. 이동 전에 약정과 할부금은 따로 확인하세요."
+      ]
+    },
+    "family": {
+      "products": ["skt_plans", "tida48"],
+      "title": "성인 회선은 요금제부터 나눠 보면 돼요",
+      "lines": [
+        "동네방네에서 SKT 유심 요금제를 회선마다 비교할 수 있어요.",
+        "{{tida48.name}}은 월 {{tida48.monthlyFeeLabel}} {{tida48.contractLabel}}이고, {{tida48.joinLabel}}만 돼요. 네이버페이 {{tida48.benefitLabel}}을 더 받아요."
+      ]
+    }
+  },
+  "posts": {
+    "galaxy-s26-fe-comparison": "unlocked",
+    "galaxy-fe-generation-comparison": "unlocked",
+    "unlocked-vs-carrier-cost": "unlocked",
+    "unlocked-phone-compatibility-check": "unlocked",
+    "galaxy-s26-price-increase": "unlocked",
+    "usim-change-device-registration": "keep-phone",
+    "mvno-number-transfer-guide": "mvno-port",
+    "selective-discount-renewal": "contract-end",
+    "data-usage-plan-guide": "data-plan",
+    "skt-direct-data-tier": "data-plan",
+    "tethering-shared-data-check": "data-plan",
+    "ai-app-mobile-data": "data-plan",
+    "number-transfer-fee-check": "port-fee",
+    "family-mobile-cost-plan": "family"
+  }
+}
