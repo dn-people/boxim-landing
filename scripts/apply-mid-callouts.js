@@ -8,9 +8,10 @@ const { buildProductUrl, loadProductLinks } = require("./blog-product-links");
 const PROJECT_DIR = path.join(__dirname, "..");
 const CALLOUT_PATH = path.join(PROJECT_DIR, "docs", "blog", "MID_CALLOUT.json");
 const PRODUCTS_JSON = "C:\\Users\\USER\\Downloads\\dnbn_shorts\\_ops\\config\\products.json";
-const BANNED_PHRASES = ["지금 바로", "놓치지 마세요", "—", "–", "알뜰폰"];
+const BANNED_PHRASES = ["지금 바로", "놓치지 마세요", "—", "–", "체감가"];
 const BOX_STYLE = "background:#fafafa;border:1px solid #e6eaf2;border-radius:8px;padding:18px 20px;margin:24px 0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere";
-const BUTTON_STYLE = "display:block;box-sizing:border-box;width:100%;max-width:100%;background:#0159fb;color:#fff;text-decoration:none;border-radius:8px;padding:10px 14px;font-weight:800;font-size:15px;line-height:1.45;text-align:center;overflow-wrap:anywhere";
+const BUTTON_PRIMARY = "display:block;box-sizing:border-box;width:100%;max-width:100%;background:#0159fb;color:#fff;text-decoration:none;border:1px solid #0159fb;border-radius:8px;padding:10px 14px;font-weight:800;font-size:15px;line-height:1.45;text-align:center;overflow-wrap:anywhere";
+const BUTTON_SECONDARY = "display:block;box-sizing:border-box;width:100%;max-width:100%;background:#fff;color:#0159fb;text-decoration:none;border:1px solid #0159fb;border-radius:8px;padding:10px 14px;font-weight:800;font-size:15px;line-height:1.45;text-align:center;overflow-wrap:anywhere";
 
 const loadCallout = () => JSON.parse(fs.readFileSync(CALLOUT_PATH, "utf8"));
 
@@ -48,15 +49,26 @@ const fill = (template, scope) => template.replace(/\{\{([^}]+)\}\}/g, (_, token
 
 const productScope = (config) => {
   const until = effectiveUntilLabel(config.effectiveUntil);
+  const month = /^(\d{4})-(\d{2})-/.exec(config.effectiveUntil);
+  if (!month) throw new Error(`invalid effectiveUntil: ${config.effectiveUntil}`);
   const products = {};
   for (const [key, product] of Object.entries(config.products)) {
     products[key] = {
       ...product,
       monthlyFeeLabel: formatWon(product.monthlyFeeWon),
-      benefitLabel: formatWon(product.benefitWon),
+      totalBenefitLabel: formatWon(product.totalBenefitWon),
+      sktBenefitLabel: formatWon(product.sktBenefitWon),
+      dnbnBenefitLabel: formatWon(product.dnbnBenefitWon),
     };
   }
-  return { effectiveUntilLabel: until, ...products, products };
+  const scope = {
+    effectiveUntilLabel: until,
+    openingBasisLabel: `${month[1]}년 ${Number(month[2])}월 개통 기준이에요.`,
+    ...products,
+    products,
+  };
+  scope.benefitLine = fill(config.benefitLine, scope);
+  return scope;
 };
 
 const renderBox = ({ config, links, slug, variantId, indent, newline }) => {
@@ -67,12 +79,13 @@ const renderBox = ({ config, links, slug, variantId, indent, newline }) => {
   const lines = variant.lines.map((line) => fill(line, scope));
   const fine = (variant.fine || config.fine).map((line) => fill(line, scope));
   const pad = `${indent}  `;
-  const buttons = variant.products.map((productKey) => {
+  const buttons = variant.products.map((productKey, index) => {
     const linked = links.products[productKey];
     if (!linked) throw new Error(`unknown product link ${productKey}`);
-    const label = config.buttonLabels[productKey] || linked.label;
+    const label = `${linked.label} 보기`;
     const href = escapeHtml(buildProductUrl(links, productKey, slug, { mid: true }));
-    return `${pad}  <a href="${href}" target="_blank" rel="noopener" style="${BUTTON_STYLE}">${escapeHtml(label)}</a>`;
+    const style = index === 0 ? BUTTON_PRIMARY : BUTTON_SECONDARY;
+    return `${pad}  <a href="${href}" target="_blank" rel="noopener" style="${style}">${escapeHtml(label)}</a>`;
   });
   const body = [
     `${pad}<p style="margin:0 0 8px"><strong>${escapeHtml(title)}</strong></p>`,
@@ -122,7 +135,18 @@ const chooseInsertion = (article, boxTextLength) => {
   return candidates[0];
 };
 
+const headingAfterBox = (html) => {
+  const match = html.match(/<!-- mid-callout:end -->\s*<h2\b[^>]*>([\s\S]*?)<\/h2>/i);
+  return match ? stripTags(match[1]) : null;
+};
+
+const findHeading = (article, headingText) => {
+  const matches = [...article.matchAll(/<h2\b[^>]*>[\s\S]*?<\/h2>/gi)];
+  return matches.find((match) => stripTags(match[0]) === headingText) || null;
+};
+
 const insertBox = (html, slug, config, links) => {
+  const keptHeading = headingAfterBox(html);
   const cleaned = removeBox(html);
   const newline = cleaned.includes("\r\n") ? "\r\n" : "\n";
   const bounds = articleBounds(cleaned);
@@ -135,10 +159,20 @@ const insertBox = (html, slug, config, links) => {
     indent: "",
     newline: "\n",
   });
-  const spot = chooseInsertion(article, stripTags(probe).length);
-  const lineBreak = article.lastIndexOf("\n", spot.index - 1);
-  const cut = lineBreak + 1;
-  const indent = article.slice(cut, spot.index);
+  let cut;
+  let indent;
+  if (keptHeading) {
+    const heading = findHeading(article, keptHeading);
+    if (!heading) throw new Error(`${slug} lost the heading after the box`);
+    const lineBreak = article.lastIndexOf("\n", heading.index - 1);
+    cut = lineBreak + 1;
+    indent = article.slice(cut, heading.index);
+  } else {
+    const spot = chooseInsertion(article, stripTags(probe).length);
+    const lineBreak = article.lastIndexOf("\n", spot.index - 1);
+    cut = lineBreak + 1;
+    indent = article.slice(cut, spot.index);
+  }
   const box = renderBox({
     config,
     links,
@@ -150,10 +184,10 @@ const insertBox = (html, slug, config, links) => {
   const nextArticle = `${article.slice(0, cut)}${box}${newline}${article.slice(cut)}`;
   const nextHtml = `${cleaned.slice(0, bounds.contentStart)}${nextArticle}${cleaned.slice(bounds.contentEnd)}`;
   const placed = measure(nextHtml);
-  if (placed.pct < 25 || placed.pct > 45) {
+  if (!placed.afterSummary) throw new Error(`${slug} box is before the summary answer`);
+  if (!keptHeading && (placed.pct < 25 || placed.pct > 45)) {
     throw new Error(`${slug} box landed at ${placed.pct.toFixed(1)}%`);
   }
-  if (!placed.afterSummary) throw new Error(`${slug} box is before the summary answer`);
   return { html: nextHtml, pct: placed.pct };
 };
 
@@ -188,21 +222,31 @@ const assertCopy = (config, variantId, text) => {
     if (text.includes(phrase)) errors.push(`banned phrase: ${phrase}`);
   }
   if (/\p{Extended_Pictographic}/u.test(text)) errors.push("emoji is not allowed");
-  const required = ["동네방네", "dnbn.co.kr", "반환될 수 있", effectiveUntilLabel(config.effectiveUntil)];
-  for (const [, product] of citedFacts(config, variantId)) {
-    required.push(formatWon(product.monthlyFeeWon), formatWon(product.benefitWon), product.contractLabel, product.joinLabel);
+  const required = ["동네방네", "dnbn.co.kr", "반환될 수 있", "개통 기준이에요", "무약정", "신규가입", "번호이동"];
+  const cited = citedFacts(config, variantId);
+  for (const [, product] of cited) {
+    required.push(
+      formatWon(product.monthlyFeeWon),
+      formatWon(product.totalBenefitWon),
+      formatWon(product.sktBenefitWon),
+      formatWon(product.dnbnBenefitWon),
+    );
     if (product.ageLabel) required.push(product.ageLabel);
-    if (text.includes(product.data) || config.variants[variantId].lines.some((line) => line.includes("data"))) {
-      if (config.variants[variantId].lines.some((line) => line.includes(".data"))) required.push(product.data);
-    }
   }
   for (const phrase of required) {
     if (!text.includes(phrase)) errors.push(`missing disclosure: ${phrase}`);
   }
+  const sentences = text.split(/(?<=\.)\s+/);
+  for (const sentence of sentences) {
+    const namesPlan = sentence.includes("티다48") || sentence.includes("0청년");
+    if (namesPlan && sentence.includes("알뜰폰")) errors.push("SKT plan is called 알뜰폰");
+  }
   const wonAmounts = [...text.matchAll(/\d{1,3}(?:,\d{3})+원/g)].map((match) => match[0]);
-  const allowed = new Set(citedFacts(config, variantId).flatMap(([, product]) => [
+  const allowed = new Set(cited.flatMap(([, product]) => [
     formatWon(product.monthlyFeeWon),
-    formatWon(product.benefitWon),
+    formatWon(product.totalBenefitWon),
+    formatWon(product.sktBenefitWon),
+    formatWon(product.dnbnBenefitWon),
   ]));
   for (const amount of wonAmounts) {
     if (!allowed.has(amount)) errors.push(`amount not in the callout file: ${amount}`);
@@ -221,13 +265,32 @@ const assertMatchesCatalog = (config) => {
       errors.push(`missing catalog product ${key}`);
       continue;
     }
+    const sktShare = facts.skt_first_month_refund_won + facts.skt_monthly_benefit_won * 5;
+    const allowedBenefits = new Set(catalog.products[catalogKey]?.advertising_claims?.allowed_benefit_wons || []);
     const expect = [
       [local.name, facts.name, "name"],
       [local.monthlyFeeWon, facts.monthly_fee_won, "monthly fee"],
-      [local.benefitWon, facts.dnbn_benefit_won, "benefit"],
+      [local.totalBenefitWon, facts.total_benefit_won, "total benefit"],
+      [local.dnbnBenefitWon, facts.dnbn_benefit_won, "dnbn benefit"],
+      [local.sktBenefitWon, sktShare, "skt benefit (first month + 5 months)"],
       [local.data, facts.data, "data"],
       [config.effectiveUntil, facts.effective_until, "effective until"],
     ];
+    if (facts.skt_benefit_total_won != null && facts.skt_first_month_refund_won + facts.skt_benefit_total_won !== sktShare) {
+      errors.push(`${key} skt share does not equal first month plus skt_benefit_total_won`);
+    }
+    if (local.sktBenefitWon + local.dnbnBenefitWon !== local.totalBenefitWon) {
+      errors.push(`${key} total benefit is not skt share plus dnbn share`);
+    }
+    for (const amount of [local.totalBenefitWon, local.sktBenefitWon, local.dnbnBenefitWon]) {
+      if (!allowedBenefits.has(amount)) errors.push(`${key} benefit ${amount} is not an allowed benefit in products.json`);
+    }
+    if (local.dataAmountLabel && !String(facts.data).includes(local.dataAmountLabel)) {
+      errors.push(`${key} data amount label is not in products.json data`);
+    }
+    if (local.throttleLabel && !String(facts.data).includes(local.throttleLabel)) {
+      errors.push(`${key} throttle label is not in products.json data`);
+    }
     if (local.ageLabel) expect.push([local.ageLabel, facts.age_limit, "age"]);
     for (const [actual, expected, label] of expect) {
       if (actual !== expected) errors.push(`${key} ${label} is ${actual}, products.json has ${expected}`);
@@ -242,11 +305,37 @@ const assertMatchesCatalog = (config) => {
   return errors;
 };
 
+const stripUnlisted = (config, write) => {
+  const blogDir = path.join(PROJECT_DIR, "public", "blog");
+  const removed = [];
+  for (const name of fs.readdirSync(blogDir)) {
+    if (config.posts[name]) continue;
+    const file = path.join(blogDir, name, "index.html");
+    if (!fs.existsSync(file)) continue;
+    const html = fs.readFileSync(file, "utf8");
+    if (!html.includes("<!-- mid-callout:start -->")) continue;
+    const next = removeBox(html);
+    if (next === html) continue;
+    if (write) fs.writeFileSync(file, next);
+    removed.push(name);
+  }
+  return removed;
+};
+
 const applyAll = ({ write }) => {
   const config = loadCallout();
   const links = loadProductLinks();
   const catalogErrors = assertMatchesCatalog(config);
   const reports = [];
+  for (const slug of stripUnlisted(config, write && catalogErrors.length === 0)) {
+    reports.push({
+      slug,
+      variantId: "removed",
+      pct: null,
+      products: [],
+      errors: write ? [] : ["box remains on a post that is no longer listed"],
+    });
+  }
   for (const [slug, variantId] of Object.entries(config.posts)) {
     const file = path.join(PROJECT_DIR, "public", "blog", slug, "index.html");
     const original = fs.readFileSync(file, "utf8");
@@ -273,6 +362,8 @@ if (require.main === module) {
       if (report.errors.length) {
         failed = true;
         console.error(`MID FAIL ${report.slug}: ${report.errors.join("; ")}`);
+      } else if (report.variantId === "removed") {
+        console.log(`REMOVED\t${report.slug}`);
       } else {
         console.log(`${report.pct}%\t${report.variantId}\t${report.products.join(",")}\t${report.slug}`);
       }
