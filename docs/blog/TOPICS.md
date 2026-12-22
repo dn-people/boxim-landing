@@ -7,6 +7,7 @@
 ## 발행됨
 | 날짜 | slug | 제목 | 타깃 키워드 | 검색 의도 | 카테고리 |
 |---|---|---|---|---|---|
+| 2026-12-22 | cordless-vacuum-battery-care | 무선청소기 구독 전 배터리·회수 세척 확인 순서 | 무선청소기 구독 배터리, 코드제로 36개월 배터리 배송, 무선청소기 회수 세척 | AI948WB 기본 배터리와 가입일별 추가 배송, 24개월 후 조기 수령 및 프리미엄 택배 회수 세척·베이직 배송을 비교하고 이용 공백과 만기 조건을 확인 | rental |
 | 2026-12-21 | galaxy-smarttag3-compatibility | 갤럭시 스마트태그3·2 호환 조건 사양 기반 리뷰 | 갤럭시 스마트태그3 2 차이, 스마트태그3 아이폰 호환, 스마트태그3 컴퍼스 뷰, 스마트태그3 채널 사운딩 | 스마트태그3와 2 선택 시 아이폰 등록·공유와 제한, 갤럭시 UWB·채널 사운딩 지원 기기, 지도·소리 찾기를 대조해 교체 필요성을 판단 | product-reviews |
 | 2026-12-18 | galaxy-xr-prescription-lenses | 갤럭시 XR 도수렌즈·체험 조건 사양 기반 리뷰 | 갤럭시 XR 도수렌즈, 갤럭시 XR 안경 체험, 갤럭시 XR 처방 렌즈, 갤럭시 XR 렌즈 키트 | 안경·하드렌즈 사용자가 체험용 키트의 지원 매장·도수 범위와 별매 처방 렌즈 주문 조건을 확인하고 착용 전 구매 여부 판단 | product-reviews |
 | 2026-12-16 | light39-data-topup-check | SKT 라이트39 데이터 충전, 1GB에 얼마인가요? | 라이트39 데이터 충전, 라이트39 1GB 충전 요금, 라이트39 충전 데이터 월말 소멸 | 기존 라이트39 이용자가 이번 달 데이터 1GB를 추가할 때 일수·사용률 기준 청구액, 월말 종료, 테더링 제외를 확인하고 충전 여부를 판단 | carrier-issues |
@@ -131,8 +132,8 @@
 | it-tech | 아이폰 도난당한 기기 보호, 보안 지연 확인 기준 | 분실 전 생체 인증·보안 지연·익숙한 장소와 항상 요구 옵션을 구분해 보호 설정 점검 | Apple 도난당한 기기 보호 공식 안내 https://support.apple.com/ko-kr/120340 |
 | buying-guides | 알뜰폰 유심 배송 뒤 미개통 취소 전 확인할 조건 | 유심 수령 뒤 취소·비용·개통 상태 점검 | 알뜰폰허브 요금제 상세 안내 |
 | carrier-issues | 부모 명의 휴대폰을 실제 이용자 명의로 바꾸기 전 확인할 조건 | 번호를 계속 쓰는 가족이 이동전화 명의변경 가능 범위와 방문·온라인 준비물, 결합 회선에 필요한 후속 확인을 구분 | KT 이동전화 명의변경 FAQ https://ermsweb.kt.com/mobile/faq/faqList.do?qnaId=KNOW0000270122 및 T world 휴대폰 가입·변경 https://m.tworld.co.kr/customer/svc-info/service/detail?code=C00015 |
-| rental | 무선청소기 구독 전 배터리 추가 제공과 회수 세척 확인 | 스틱형 무선청소기 구입 시 받은 배터리와 계약 중 추가 제공 시점을 구분하고 회수 중 청소기 이용 공백을 비교 | LG전자 2026년 11월 공식 카탈로그 코드제로 무선청소기 회수 관리 https://www.lge.co.kr/kr/ebook/2026/november/mart/mart/catImage/665/20261112_mart_catalogue.pdf#page=119 |
 | rental | 이동식 TV 구독 전 배터리 점검·교체 확인 | 스탠바이미 2의 배터리 점검·교체 서비스와 구성품 범위를 계약 옵션별로 구분 | LG전자 스탠바이미 2 27LX6TPGA 구독 상세 https://www.lge.co.kr/product/care-solutions/stan-by-me/27lx6tpga?dpType=careTab&sKwd=%2C2Me&sRank=3&sTab=unit_subscribe_list |
+| rental | 대형 TV 구독 전 이사 철거·재설치 범위 확인 | 176cm 이상 대형 화면의 철거·재설치 횟수와 운송비, TV·사운드바 세트 조건을 이사 계획에 대조 | LG전자 TV 구독가이드 https://www.lge.co.kr/story/subscription-guide/28 및 OLED77C6SNA 벽걸이형 구독 상세 https://www.lge.co.kr/product/care-solutions/tvs/oled77c6sna-wall?dpType=careTab&sKwd=TV+OLED&sRank=12&sTab=unit_subscribe_list |
 | product-reviews | 갤럭시 탭 S12+ 프로 키보드·슬림 북커버 사양 기반 리뷰 | 동일 태블릿에서 트랙패드와 스탠드 등 별매 키보드 구조 및 모델별 호환을 기준으로 문서 작성 용도를 판단 | 삼성전자 갤럭시 탭 S12+ 국내 액세서리 안내 https://www.samsung.com/sec/tablets/galaxy-tab-s12/buy/?modelCode=SM-X846NZSAKOO |
 | product-reviews | 갤럭시 북6 울트라 내장·외장 그래픽 사양 기반 리뷰 | 같은 16형 울트라에서 전용 그래픽 메모리가 필요한 앱을 기준으로 GPU 탑재 여부와 100W·140W 어댑터 사양을 대조 | 삼성전자 내장형 https://www.samsung.com/sec/support/model/NT960UJG-KC72Y/ 및 외장형 https://www.samsung.com/sec/support/model/NT960UJH-XC94Y/ |
 | buying-guides | 가정용 인터넷 100메가·500메가 선택 기준 | 가정 내 여러 기기의 동시 사용, 최대 속도 표시와 공유기·유선 연결을 확인해 속도 등급을 결정 | KT 요고 인터넷 공식 요금·공유기 안내 https://product.kt.com/wDic/productDetail.do?ItemCode=1676 |
