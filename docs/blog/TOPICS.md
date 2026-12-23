@@ -7,6 +7,7 @@
 ## 발행됨
 | 날짜 | slug | 제목 | 타깃 키워드 | 검색 의도 | 카테고리 |
 |---|---|---|---|---|---|
+| 2026-12-23 | home-internet-speed-choice | 가정용 인터넷 100메가·500메가, 선택 기준은? | 인터넷 100메가 500메가 차이, 100Mbps 500Mbps 다운로드 시간, 가정용 인터넷 속도 선택 | 가정의 동시 사용 패턴과 파일 전송량, 유선·무선 측정 결과, 같은 약정의 속도별 기본료를 대조해 필요한 회선 등급 선택 | buying-guides |
 | 2026-12-22 | cordless-vacuum-battery-care | 무선청소기 구독 전 배터리·회수 세척 확인 순서 | 무선청소기 구독 배터리, 코드제로 36개월 배터리 배송, 무선청소기 회수 세척 | AI948WB 기본 배터리와 가입일별 추가 배송, 24개월 후 조기 수령 및 프리미엄 택배 회수 세척·베이직 배송을 비교하고 이용 공백과 만기 조건을 확인 | rental |
 | 2026-12-21 | galaxy-smarttag3-compatibility | 갤럭시 스마트태그3·2 호환 조건 사양 기반 리뷰 | 갤럭시 스마트태그3 2 차이, 스마트태그3 아이폰 호환, 스마트태그3 컴퍼스 뷰, 스마트태그3 채널 사운딩 | 스마트태그3와 2 선택 시 아이폰 등록·공유와 제한, 갤럭시 UWB·채널 사운딩 지원 기기, 지도·소리 찾기를 대조해 교체 필요성을 판단 | product-reviews |
 | 2026-12-18 | galaxy-xr-prescription-lenses | 갤럭시 XR 도수렌즈·체험 조건 사양 기반 리뷰 | 갤럭시 XR 도수렌즈, 갤럭시 XR 안경 체험, 갤럭시 XR 처방 렌즈, 갤럭시 XR 렌즈 키트 | 안경·하드렌즈 사용자가 체험용 키트의 지원 매장·도수 범위와 별매 처방 렌즈 주문 조건을 확인하고 착용 전 구매 여부 판단 | product-reviews |
@@ -136,4 +137,4 @@
 | rental | 대형 TV 구독 전 이사 철거·재설치 범위 확인 | 176cm 이상 대형 화면의 철거·재설치 횟수와 운송비, TV·사운드바 세트 조건을 이사 계획에 대조 | LG전자 TV 구독가이드 https://www.lge.co.kr/story/subscription-guide/28 및 OLED77C6SNA 벽걸이형 구독 상세 https://www.lge.co.kr/product/care-solutions/tvs/oled77c6sna-wall?dpType=careTab&sKwd=TV+OLED&sRank=12&sTab=unit_subscribe_list |
 | product-reviews | 갤럭시 탭 S12+ 프로 키보드·슬림 북커버 사양 기반 리뷰 | 동일 태블릿에서 트랙패드와 스탠드 등 별매 키보드 구조 및 모델별 호환을 기준으로 문서 작성 용도를 판단 | 삼성전자 갤럭시 탭 S12+ 국내 액세서리 안내 https://www.samsung.com/sec/tablets/galaxy-tab-s12/buy/?modelCode=SM-X846NZSAKOO |
 | product-reviews | 갤럭시 북6 울트라 내장·외장 그래픽 사양 기반 리뷰 | 같은 16형 울트라에서 전용 그래픽 메모리가 필요한 앱을 기준으로 GPU 탑재 여부와 100W·140W 어댑터 사양을 대조 | 삼성전자 내장형 https://www.samsung.com/sec/support/model/NT960UJG-KC72Y/ 및 외장형 https://www.samsung.com/sec/support/model/NT960UJH-XC94Y/ |
-| buying-guides | 가정용 인터넷 100메가·500메가 선택 기준 | 가정 내 여러 기기의 동시 사용, 최대 속도 표시와 공유기·유선 연결을 확인해 속도 등급을 결정 | KT 요고 인터넷 공식 요금·공유기 안내 https://product.kt.com/wDic/productDetail.do?ItemCode=1676 |
+| buying-guides | 집을 오래 비울 때 인터넷 일시정지와 해지 비교 | 장기간 미사용 시 인터넷 일시정지의 결합 할인 변화, 장비료, 약정기간과 재사용 일정 확인 후 정지 또는 해지 선택 | KT 인터넷 정지·정지해제 공식 안내 https://help.kt.com/servicetip/ServiceTipInfo.do?idx=986 |
