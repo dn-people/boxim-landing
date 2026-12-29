@@ -7,6 +7,7 @@
 ## 발행됨
 | 날짜 | slug | 제목 | 타깃 키워드 | 검색 의도 | 카테고리 |
 |---|---|---|---|---|---|
+| 2026-12-30 | kt-internet-pause-or-cancel | 두 달 집을 비울 때 KT 인터넷 일시정지와 해지 비교 | KT 인터넷 일시정지, 인터넷 일시정지 해지 비교, KT 인터넷 정지 중 장비료, 인터넷 일시정지 약정 만료일 | 두 달간 집을 비우고 같은 주소로 돌아올 때 일반 정지 한도, 장비료와 가족 결합 할인 변화, 약정 만료일 및 해지 후 재설치 출동비를 비교 | buying-guides |
 | 2026-12-29 | large-tv-moving-cost | LG 대형 TV 구독 중 이사할 때 운송비도 무료인가요? | LG 대형 TV 구독 이사 운송비, LG TV 무상 철거 재설치, TV 사운드바 원스톱 재설치 | 이사 견적에서 대형 TV의 철거·운송·재설치를 나누고 구독일과 설치일, 서비스 잔여 횟수, 사운드바 세트와 벽걸이 자재 조건을 확인 | rental |
 | 2026-12-28 | stanbyme-battery-subscription-check | 스탠바이미 2 구독 중 배터리 교체는 무료인가요? | 스탠바이미 2 구독 배터리 교체, 스탠바이미 2 무상 AS, 스탠바이미 2 구독 1개월마다, 엘지넷플팩 월요금 | 27LX6TPGA의 점검 서비스와 무상 A/S 소모품 제외 조건을 대조하고 1개월마다 옵션의 넷플릭스 결합 요금과 별매품을 확인해 계약 전 교체 비용을 질문 | rental |
 | 2026-12-23 | home-internet-speed-choice | 가정용 인터넷 100메가·500메가, 선택 기준은? | 인터넷 100메가 500메가 차이, 100Mbps 500Mbps 다운로드 시간, 가정용 인터넷 속도 선택 | 가정의 동시 사용 패턴과 파일 전송량, 유선·무선 측정 결과, 같은 약정의 속도별 기본료를 대조해 필요한 회선 등급 선택 | buying-guides |
@@ -139,4 +140,4 @@
 | rental | LG 하이드로타워 구독 전 정수필터 교체 주기 확인 | 하루 가습 시간과 수질에 따라 달라지는 필터 수명과 구독으로 받는 교체 주기를 비교하고 교체 알림이 먼저 뜰 때의 대처를 확인 | LG전자 가습기 케어서비스 https://www.lge.co.kr/care-solutions/rentalService-aboutcare 및 하이드로타워 필터 관리 https://www.lge.co.kr/support/solutions-20153544016819 |
 | product-reviews | 갤럭시 탭 S12+ 프로 키보드·슬림 북커버 사양 기반 리뷰 | 동일 태블릿에서 트랙패드와 스탠드 등 별매 키보드 구조 및 모델별 호환을 기준으로 문서 작성 용도를 판단 | 삼성전자 갤럭시 탭 S12+ 국내 액세서리 안내 https://www.samsung.com/sec/tablets/galaxy-tab-s12/buy/?modelCode=SM-X846NZSAKOO |
 | product-reviews | 갤럭시 북6 울트라 내장·외장 그래픽 사양 기반 리뷰 | 같은 16형 울트라에서 전용 그래픽 메모리가 필요한 앱을 기준으로 GPU 탑재 여부와 100W·140W 어댑터 사양을 대조 | 삼성전자 내장형 https://www.samsung.com/sec/support/model/NT960UJG-KC72Y/ 및 외장형 https://www.samsung.com/sec/support/model/NT960UJH-XC94Y/ |
-| buying-guides | 집을 오래 비울 때 인터넷 일시정지와 해지 비교 | 장기간 미사용 시 인터넷 일시정지의 결합 할인 변화, 장비료, 약정기간과 재사용 일정 확인 후 정지 또는 해지 선택 | KT 인터넷 정지·정지해제 공식 안내 https://help.kt.com/servicetip/ServiceTipInfo.do?idx=986 |
+| buying-guides | KT 지니 TV 두 번째 TV 추가 요금과 셋톱박스 비용 비교 | 안방에 TV 한 대를 더 놓을 때 복수단말 이용료와 셋톱박스 임대료를 합산하고 같은 날 동시 설치와 나중에 추가할 때의 출동비를 비교 | KT 지니 TV 복수단말·출동비 안내 https://product.kt.com/static/prodetail/common/mobile/genie_tv/m_genieTvCommon_20261117.html |
