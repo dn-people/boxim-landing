@@ -49,8 +49,6 @@ const fill = (template, scope) => template.replace(/\{\{([^}]+)\}\}/g, (_, token
 
 const productScope = (config) => {
   const until = effectiveUntilLabel(config.effectiveUntil);
-  const month = /^(\d{4})-(\d{2})-/.exec(config.effectiveUntil);
-  if (!month) throw new Error(`invalid effectiveUntil: ${config.effectiveUntil}`);
   const products = {};
   for (const [key, product] of Object.entries(config.products)) {
     products[key] = {
@@ -63,7 +61,7 @@ const productScope = (config) => {
   }
   const scope = {
     effectiveUntilLabel: until,
-    openingBasisLabel: `${month[1]}년 ${Number(month[2])}월 개통 기준이에요.`,
+    openingBasisLabel: "정확한 조건은 신청할 때 안내해 드려요.",
     ...products,
     products,
   };
@@ -222,7 +220,7 @@ const assertCopy = (config, variantId, text) => {
     if (text.includes(phrase)) errors.push(`banned phrase: ${phrase}`);
   }
   if (/\p{Extended_Pictographic}/u.test(text)) errors.push("emoji is not allowed");
-  const required = ["동네방네", "dnbn.co.kr", "반환될 수 있", "개통 기준이에요", "무약정", "신규가입", "번호이동"];
+  const required = ["동네방네", "dnbn.co.kr", "반환될 수 있", "신청할 때 안내해 드려요", "무약정", "신규가입", "번호이동"];
   const cited = citedFacts(config, variantId);
   for (const [, product] of cited) {
     required.push(
