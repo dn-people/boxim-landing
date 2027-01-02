@@ -425,14 +425,14 @@ test("product link validation rejects missing, mismatched, and internal UTM", ()
   assert.equal(validateProductLinks(link("https://dnbn.co.kr/company?utm_source=dnpeople"), slug, productLinks).errors.length, 1);
 });
 
-test("related links cover every published post with balanced inbound counts", () => {
+test("related links list only published posts with balanced inbound counts", () => {
   const slugs = parseTopicRows(fs.readFileSync(path.join(projectDir, "docs", "blog", "TOPICS.md"), "utf8"))
     .map((row) => row.slug);
   const related = loadRelated();
   const { errors, inbound } = validateRelated(related, slugs);
   assert.deepEqual(errors, []);
-  assert.equal(Object.keys(related).length, slugs.length);
-  for (const slug of slugs) {
+  for (const slug of Object.keys(related)) {
+    assert.ok(slugs.includes(slug), `${slug} is listed but not published`);
     assert.equal(related[slug].length, 3);
     assert.equal(new Set(related[slug]).size, 3);
     assert.ok(!related[slug].includes(slug));
@@ -449,20 +449,38 @@ test("related links cover every published post with balanced inbound counts", ()
   }
 });
 
-test("related-link apply is idempotent and keeps three live article links", () => {
-  const first = applyAll({ write: true });
-  assert.deepEqual(first.errors, []);
-  assert.ok(first.reports.every((report) => report.errors.length === 0));
-  const snapshot = Object.fromEntries(first.reports.map((report) => [
-    report.slug,
-    fs.readFileSync(path.join(projectDir, "public", "blog", report.slug, "index.html"), "utf8"),
-  ]));
-  const second = applyAll({ write: true });
-  assert.deepEqual(second.errors, []);
-  for (const report of second.reports) {
+test("a published post missing from RELATED_LINKS.json is not an error", () => {
+  const slugs = parseTopicRows(fs.readFileSync(path.join(projectDir, "docs", "blog", "TOPICS.md"), "utf8"))
+    .map((row) => row.slug);
+  const withNewPost = [...slugs, "brand-new-unlisted-post"];
+  assert.deepEqual(validateRelated(loadRelated(), withNewPost).errors, []);
+  assert.deepEqual(applyAll({ write: false, slugs: withNewPost }).errors, []);
+});
+
+test("related links reject listed posts that break the rules", () => {
+  const slugs = parseTopicRows(fs.readFileSync(path.join(projectDir, "docs", "blog", "TOPICS.md"), "utf8"))
+    .map((row) => row.slug);
+  const related = loadRelated();
+  const [slug] = Object.keys(related);
+  const [a, b, c] = related[slug];
+  const errorsFor = (changes) => validateRelated({ ...related, ...changes }, slugs).errors;
+  assert.ok(errorsFor({ "not-published": [a, b, c] }).includes("unknown slug not-published"));
+  assert.ok(errorsFor({ [slug]: [a, b] }).includes(`${slug} needs exactly 3 related links`));
+  assert.ok(errorsFor({ [slug]: [a, a, b] }).includes(`${slug} has duplicate related links`));
+  assert.ok(errorsFor({ [slug]: [a, b, slug] }).includes(`${slug} links to itself`));
+  assert.ok(errorsFor({ [slug]: [a, b, "not-published"] }).includes(`${slug} -> missing not-published`));
+  const [light39] = LIGHT39;
+  assert.ok(errorsFor({ [slug]: [a, b, light39] }).includes(`${light39} inbound 1, expected 0`));
+});
+
+test("related-link apply leaves applied posts unchanged with three live article links", () => {
+  const { reports, errors } = applyAll({ write: false });
+  assert.deepEqual(errors, []);
+  assert.equal(reports.length, Object.keys(loadRelated()).length);
+  assert.deepEqual(reports.filter((report) => report.errors.length), []);
+  assert.deepEqual(reports.filter((report) => report.changed), []);
+  for (const report of reports) {
     const html = fs.readFileSync(path.join(projectDir, "public", "blog", report.slug, "index.html"), "utf8");
-    assert.equal(html, snapshot[report.slug]);
-    assert.equal(report.changed, false);
     const nav = html.match(/<nav\b[^>]*class=["'][^"']*\brelated-posts\b[^"']*["'][^>]*>([\s\S]*?)<\/nav>/i);
     assert.ok(nav);
     const hrefs = [...nav[1].matchAll(/href="(\/blog\/[a-z0-9-]+\/)"/g)].map((match) => match[1]);

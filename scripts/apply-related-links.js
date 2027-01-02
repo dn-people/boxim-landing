@@ -120,13 +120,14 @@ const insertBox = (html, slug, related, titles) => {
   return next;
 };
 
+// Checks only the posts listed in RELATED_LINKS.json. A newly published post carries its
+// own related box and is not added to the list, so an unlisted published post is fine.
 const validateRelated = (related, slugs) => {
   const errors = [];
-  const inbound = Object.fromEntries(slugs.map((slug) => [slug, 0]));
-  if (Object.keys(related).length !== slugs.length) {
-    errors.push(`RELATED_LINKS.json has ${Object.keys(related).length} slugs, expected ${slugs.length}`);
-  }
-  for (const slug of slugs) {
+  const listed = Object.keys(related);
+  const inbound = Object.fromEntries(listed.map((slug) => [slug, 0]));
+  for (const slug of listed) {
+    if (!slugs.includes(slug)) errors.push(`unknown slug ${slug}`);
     const targets = related[slug];
     if (!Array.isArray(targets) || targets.length !== 3) {
       errors.push(`${slug} needs exactly 3 related links`);
@@ -140,11 +141,8 @@ const validateRelated = (related, slugs) => {
       inbound[target] = (inbound[target] || 0) + 1;
     }
   }
-  for (const extra of Object.keys(related)) {
-    if (!slugs.includes(extra)) errors.push(`unknown slug ${extra}`);
-  }
-  for (const slug of slugs) {
-    const count = inbound[slug] || 0;
+  for (const slug of listed) {
+    const count = inbound[slug];
     if (LIGHT39.has(slug)) {
       if (count !== 0) errors.push(`${slug} inbound ${count}, expected 0`);
     } else if (count < 3 || count > 9) {
@@ -154,14 +152,14 @@ const validateRelated = (related, slugs) => {
   return { errors, inbound };
 };
 
-const applyAll = ({ write }) => {
-  const slugs = publishedSlugs();
+const applyAll = ({ write, slugs = publishedSlugs() }) => {
   const related = loadRelated();
   const { errors, inbound } = validateRelated(related, slugs);
-  const titles = Object.fromEntries(slugs.map((slug) => [slug, articleH1(readArticle(slug))]));
   const reports = [];
   if (errors.length) return { reports, errors, inbound };
-  for (const slug of slugs) {
+  const targets = [...new Set(Object.values(related).flat())];
+  const titles = Object.fromEntries(targets.map((slug) => [slug, articleH1(readArticle(slug))]));
+  for (const slug of Object.keys(related)) {
     const file = path.join(PROJECT_DIR, "public", "blog", slug, "index.html");
     const original = fs.readFileSync(file, "utf8");
     try {
