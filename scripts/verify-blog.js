@@ -349,6 +349,10 @@ const validatePublicationFiles = async ({
   const categoryPlan = validateCategoryPlan({ topics, listing, policy });
   errors.push(...categoryPlan.errors);
 
+  if (requireInlineImages) {
+    errors.push(...validateRelatedPostsBox({ html, slug, publishedRows, projectDir }));
+  }
+
   return {
     errors,
     metadata: {
@@ -357,6 +361,36 @@ const validatePublicationFiles = async ({
       categoryDiversity: categoryPlan.diversity,
     },
   };
+};
+
+const validateRelatedPostsBox = ({ html, slug, publishedRows, projectDir = PROJECT_DIR }) => {
+  const errors = [];
+  const navMatch = html.match(/<nav\b[^>]*class=["'][^"']*\brelated-posts\b[^"']*["'][^>]*>([\s\S]*?)<\/nav>/i);
+  if (!navMatch) {
+    errors.push("related-posts box is missing");
+    return errors;
+  }
+  if (/<h2\b/i.test(navMatch[1])) errors.push("related-posts box must not use h2");
+  const published = new Set(publishedRows.map((row) => row.slug));
+  const links = [...navMatch[1].matchAll(/<a\b[^>]*>/gi)]
+    .map((match) => getAttribute(match[0], "href") || "");
+  if (links.length !== 3) errors.push(`related-posts box needs exactly 3 links (found ${links.length})`);
+  const seen = new Set();
+  for (const href of links) {
+    const target = /^\/blog\/([a-z0-9-]+)\/$/.exec(href);
+    if (!target) {
+      errors.push(`related-posts link must use /blog/<slug>/: ${href}`);
+      continue;
+    }
+    if (target[1] === slug) errors.push("related-posts box must not link to itself");
+    if (seen.has(target[1])) errors.push(`related-posts box repeats ${target[1]}`);
+    seen.add(target[1]);
+    if (!published.has(target[1])) errors.push(`related-posts link is not a published post: ${target[1]}`);
+    const articleFile = path.join(projectDir, "public", "blog", target[1], "index.html");
+    if (published.has(target[1]) && projectDir === PROJECT_DIR && !fs.existsSync(articleFile))
+      errors.push(`related-posts link is missing an article file: ${target[1]}`);
+  }
+  return errors;
 };
 
 const changedFiles = (projectDir, baseRef) => {

@@ -22,6 +22,13 @@ const {
   validatePublicationDiff,
   validatePublicationFiles,
 } = require("../verify-blog");
+const {
+  LIGHT39,
+  applyAll,
+  loadRelated,
+  validateRelated,
+} = require("../apply-related-links");
+const { parsePublishedRows: parseTopicRows } = require("../blog-categories");
 
 const policy = JSON.parse(fs.readFileSync(
   path.join(projectDir, "docs", "blog", "AUTOMATION_POLICY.json"),
@@ -87,9 +94,24 @@ test("run gate distinguishes weekends, holidays, and business days", () => {
 });
 
 test("run gate fails closed when an annual calendar is missing", () => {
-  const result = loadRunGate({ projectDir, date: "2027-01-04" });
+  const result = loadRunGate({ projectDir, date: "2028-01-04" });
   assert.equal(result.status, "BLOCKED");
   assert.match(result.reason, /calendar missing/);
+});
+
+test("2027 calendar lets 1/4 through and skips substitute holidays", () => {
+  const calendar2027 = JSON.parse(fs.readFileSync(
+    path.join(projectDir, "docs", "blog", "holidays", "2027.json"),
+    "utf8",
+  ));
+  assert.equal(calendar2027.verifiedAt, "2027-01-02");
+  assert.equal(evaluateDate("2027-01-04", calendar2027).status, "ELIGIBLE_BUSINESS_DAY");
+  assert.equal(evaluateDate("2027-02-09", calendar2027).status, "SKIPPED_HOLIDAY");
+  assert.equal(evaluateDate("2027-05-03", calendar2027).status, "SKIPPED_HOLIDAY");
+  const openDay = loadRunGate({ projectDir, date: "2027-01-04" });
+  assert.notEqual(openDay.status, "BLOCKED");
+  assert.equal(loadRunGate({ projectDir, date: "2027-02-09" }).status, "SKIPPED_HOLIDAY");
+  assert.equal(loadRunGate({ projectDir, date: "2027-05-03" }).status, "SKIPPED_HOLIDAY");
 });
 
 test("run gate detects an already published date", () => {
@@ -401,4 +423,81 @@ test("product link validation rejects missing, mismatched, and internal UTM", ()
   ).errors.length, 1);
   assert.equal(validateProductLinks(link("/blog/?utm_source=dnpeople"), slug, productLinks).errors.length, 1);
   assert.equal(validateProductLinks(link("https://dnbn.co.kr/company?utm_source=dnpeople"), slug, productLinks).errors.length, 1);
+});
+
+test("related links cover every published post with balanced inbound counts", () => {
+  const slugs = parseTopicRows(fs.readFileSync(path.join(projectDir, "docs", "blog", "TOPICS.md"), "utf8"))
+    .map((row) => row.slug);
+  const related = loadRelated();
+  const { errors, inbound } = validateRelated(related, slugs);
+  assert.deepEqual(errors, []);
+  assert.equal(Object.keys(related).length, slugs.length);
+  for (const slug of slugs) {
+    assert.equal(related[slug].length, 3);
+    assert.equal(new Set(related[slug]).size, 3);
+    assert.ok(!related[slug].includes(slug));
+    for (const target of related[slug]) {
+      assert.ok(slugs.includes(target));
+      assert.ok(fs.existsSync(path.join(projectDir, "public", "blog", target, "index.html")));
+      assert.ok(!LIGHT39.has(target));
+    }
+    if (LIGHT39.has(slug)) assert.equal(inbound[slug], 0);
+    else {
+      assert.ok(inbound[slug] >= 3);
+      assert.ok(inbound[slug] <= 9);
+    }
+  }
+});
+
+test("related-link apply is idempotent and keeps three live article links", () => {
+  const first = applyAll({ write: true });
+  assert.deepEqual(first.errors, []);
+  assert.ok(first.reports.every((report) => report.errors.length === 0));
+  const snapshot = Object.fromEntries(first.reports.map((report) => [
+    report.slug,
+    fs.readFileSync(path.join(projectDir, "public", "blog", report.slug, "index.html"), "utf8"),
+  ]));
+  const second = applyAll({ write: true });
+  assert.deepEqual(second.errors, []);
+  for (const report of second.reports) {
+    const html = fs.readFileSync(path.join(projectDir, "public", "blog", report.slug, "index.html"), "utf8");
+    assert.equal(html, snapshot[report.slug]);
+    assert.equal(report.changed, false);
+    const nav = html.match(/<nav\b[^>]*class=["'][^"']*\brelated-posts\b[^"']*["'][^>]*>([\s\S]*?)<\/nav>/i);
+    assert.ok(nav);
+    const hrefs = [...nav[1].matchAll(/href="(\/blog\/[a-z0-9-]+\/)"/g)].map((match) => match[1]);
+    assert.equal(hrefs.length, 3);
+  }
+});
+
+test("new-article validation requires the related-posts box", async () => {
+  const current = await validatePublicationFiles({
+    projectDir,
+    slug: publicationSlug,
+    requireInlineImages: true,
+  });
+  assert.deepEqual(current.errors, []);
+
+  const fixtureDir = createPublicationFixture();
+  const articleFile = path.join(fixtureDir, "public", "blog", publicationSlug, "index.html");
+  try {
+    const html = fs.readFileSync(articleFile, "utf8");
+    const stripped = html.replace(/<nav\b[^>]*class=["'][^"']*\brelated-posts\b[^"']*["'][^>]*>[\s\S]*?<\/nav>/i, "");
+    assert.notEqual(stripped, html);
+    fs.writeFileSync(articleFile, stripped);
+    const missingBox = await validatePublicationFiles({
+      projectDir: fixtureDir,
+      slug: publicationSlug,
+      requireInlineImages: true,
+    });
+    assert.ok(missingBox.errors.some((error) => error.includes("related-posts box is missing")));
+
+    const oldPostCheck = await validatePublicationFiles({
+      projectDir: fixtureDir,
+      slug: publicationSlug,
+    });
+    assert.equal(oldPostCheck.errors.some((error) => error.includes("related-posts box is missing")), false);
+  } finally {
+    fs.rmSync(fixtureDir, { recursive: true, force: true });
+  }
 });

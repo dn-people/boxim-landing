@@ -65,6 +65,9 @@
       .faq-item h3{margin:0 0 8px;color:#0159fb}
       .source-list{background:#fafafa;border-radius:8px;padding:18px 20px;margin:18px 0 30px}
       .source-list ul{margin-bottom:0}
+      .related-posts{background:#fafafa;border:1px solid #e6eaf2;border-radius:8px;padding:18px 20px;margin:24px 0;overflow-wrap:anywhere}
+      .related-posts p{margin:0 0 8px}
+      .related-posts ul{margin-bottom:0}
       .brand-cta{background:#0159fb;color:#fff;padding:22px 24px;border-radius:8px;font-size:20px;font-weight:900;text-align:center;margin-top:34px}
       .brand-cta a{color:#fff;text-decoration:underline}
       .small{font-size:15px;color:#555}
@@ -209,6 +212,13 @@
         <div class="source-list">
           {{SOURCES_HTML}}
         </div>
+
+        <nav class="related-posts" aria-label="함께 보면 좋은 글">
+          <p><strong>함께 보면 좋은 글</strong></p>
+          <ul>
+            {{RELATED_LINKS_HTML}}
+          </ul>
+        </nav>
 
         <div class="brand-cta">
           자급제폰, 오픈박스폰, 알뜰폰 요금제까지 한 번에 비교하고 싶다면<br />

@@ -142,3 +142,4 @@
 | product-reviews | 갤럭시 탭 S12+ 프로 키보드·슬림 북커버 사양 기반 리뷰 | 동일 태블릿에서 트랙패드와 스탠드 등 별매 키보드 구조 및 모델별 호환을 기준으로 문서 작성 용도를 판단 | 삼성전자 갤럭시 탭 S12+ 국내 액세서리 안내 https://www.samsung.com/sec/tablets/galaxy-tab-s12/buy/?modelCode=SM-X846NZSAKOO |
 | product-reviews | 갤럭시 북6 울트라 내장·외장 그래픽 사양 기반 리뷰 | 같은 16형 울트라에서 전용 그래픽 메모리가 필요한 앱을 기준으로 GPU 탑재 여부와 100W·140W 어댑터 사양을 대조 | 삼성전자 내장형 https://www.samsung.com/sec/support/model/NT960UJG-KC72Y/ 및 외장형 https://www.samsung.com/sec/support/model/NT960UJH-XC94Y/ |
 | buying-guides | KT 지니 TV 두 번째 TV 추가 요금과 셋톱박스 비용 비교 | 안방에 TV 한 대를 더 놓을 때 복수단말 이용료와 셋톱박스 임대료를 합산하고 같은 날 동시 설치와 나중에 추가할 때의 출동비를 비교 | KT 지니 TV 복수단말·출동비 안내 https://product.kt.com/static/prodetail/common/mobile/genie_tv/m_genieTvCommon_20261117.html |
+| buying-guides | 휴대폰 요금과 기기값, 연말정산 카드 소득공제에 들어가나요? | 통신요금은 빠지고 기기값 할부는 어떻게 되는지 법령으로 확인, 연말정산 간소화가 열리기 전에 | 조세특례제한법 시행령 제121조의2 https://www.law.go.kr/lsLinkProc.do?joNo=012102&lsNm=조세특례제한법 시행령&mode=11 |

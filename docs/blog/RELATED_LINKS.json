@@ -1,0 +1,587 @@
+{
+  "iphone-live-text-copy": [
+    "iphone-airdrop-recipient-check",
+    "phone-storage-cleanup",
+    "iphone-app-privacy-report"
+  ],
+  "kt-internet-pause-or-cancel": [
+    "internet-tv-bundle-guide",
+    "internet-renewal-cost-compare",
+    "home-internet-speed-choice"
+  ],
+  "large-tv-moving-cost": [
+    "stanbyme-battery-subscription-check",
+    "massage-chair-space-check",
+    "garment-care-rental-check"
+  ],
+  "stanbyme-battery-subscription-check": [
+    "massage-chair-space-check",
+    "cordless-vacuum-battery-care",
+    "shoe-care-supply-check"
+  ],
+  "home-internet-speed-choice": [
+    "internet-tv-bundle-guide",
+    "internet-installation-check",
+    "internet-relocation-check"
+  ],
+  "cordless-vacuum-battery-care": [
+    "robot-vacuum-care-check",
+    "rental-contract-terms-check",
+    "stanbyme-battery-subscription-check"
+  ],
+  "galaxy-smarttag3-compatibility": [
+    "galaxy-watch-classic-fit",
+    "galaxy-ring-fit-charging",
+    "phone-loss-report-next-steps"
+  ],
+  "galaxy-xr-prescription-lenses": [
+    "galaxy-watch-classic-fit",
+    "galaxy-buds4-fit-compare",
+    "galaxy-tab-s11-comparison"
+  ],
+  "light39-data-topup-check": [
+    "data-refill-coupon-check",
+    "data-gift-recipient-check",
+    "data-usage-plan-guide"
+  ],
+  "modu-ai-mobile-guide": [
+    "galaxy-ai-privacy-settings",
+    "global-llm-policy-guide",
+    "tethering-shared-data-check"
+  ],
+  "zem-age-plan-change": [
+    "kids-phone-plan-guide",
+    "minor-phone-opening",
+    "child-data-cutoff-check"
+  ],
+  "ai-app-mobile-data": [
+    "tethering-shared-data-check",
+    "modu-ai-mobile-guide",
+    "global-llm-policy-guide"
+  ],
+  "skt-direct-data-tier": [
+    "skt-direct-unlimited-plan-compare",
+    "tida48-vs-youth48",
+    "data-usage-plan-guide"
+  ],
+  "shoe-care-supply-check": [
+    "garment-care-rental-check",
+    "cordless-vacuum-battery-care",
+    "lightwave-oven-care-check"
+  ],
+  "iphone-photo-location-sharing": [
+    "iphone-app-privacy-report",
+    "iphone-live-text-copy",
+    "iphone-missing-photos-check"
+  ],
+  "kt-long-stay-sms-check": [
+    "roaming-day-count-check",
+    "mobile-line-suspension-check",
+    "kt-shared-roaming-signup"
+  ],
+  "lightwave-oven-care-check": [
+    "rental-contract-terms-check",
+    "dishwasher-rental-install-check",
+    "shoe-care-supply-check"
+  ],
+  "college-youth-plan-guide": [
+    "skt-number-port-usim-benefit",
+    "tida48-vs-youth48",
+    "t-direct-naverpay-guide"
+  ],
+  "skt-usim-signup-gift-naverpay": [
+    "unlocked-phone-usim-zem-plan",
+    "college-youth-plan-guide",
+    "tida48-vs-youth48"
+  ],
+  "senior-low-cost-plan": [
+    "mvno-promo-benefit-guide",
+    "skt-number-port-usim-benefit",
+    "mvno-post-discount-cost"
+  ],
+  "skt-direct-unlimited-plan-compare": [
+    "skt-direct-data-tier",
+    "college-youth-plan-guide",
+    "ai-app-mobile-data"
+  ],
+  "galaxy-buds4-fit-compare": [
+    "galaxy-xr-prescription-lenses",
+    "galaxy-ring-fit-charging",
+    "galaxy-buds-fe-compatibility"
+  ],
+  "skt-second-phone-new-number": [
+    "college-youth-plan-guide",
+    "data-usage-plan-guide",
+    "t-direct-naverpay-guide"
+  ],
+  "skt-number-port-usim-benefit": [
+    "t-direct-naverpay-guide",
+    "selective-discount-renewal",
+    "family-mobile-cost-plan"
+  ],
+  "unlocked-phone-usim-zem-plan": [
+    "zem-age-plan-change",
+    "child-data-cutoff-check",
+    "esim-device-id-check"
+  ],
+  "foldphone-skt-light39-plan": [
+    "senior-low-cost-plan",
+    "kids-phone-plan-guide",
+    "skt-number-port-usim-benefit"
+  ],
+  "kids-phone-plan-guide": [
+    "zem-age-plan-change",
+    "child-mobile-bill-alerts",
+    "best-phone-buying-site"
+  ],
+  "skt-light39-usim-benefit": [
+    "senior-low-cost-plan",
+    "data-refill-coupon-check",
+    "college-youth-plan-guide"
+  ],
+  "t-direct-naverpay-guide": [
+    "skt-usim-signup-gift-naverpay",
+    "selective-discount-renewal",
+    "data-usage-plan-guide"
+  ],
+  "tida48-vs-youth48": [
+    "skt-usim-signup-gift-naverpay",
+    "skt-direct-unlimited-plan-compare",
+    "family-mobile-cost-plan"
+  ],
+  "massage-chair-space-check": [
+    "large-tv-moving-cost",
+    "stanbyme-battery-subscription-check",
+    "garment-care-rental-check"
+  ],
+  "iphone-airdrop-recipient-check": [
+    "iphone-photo-location-sharing",
+    "iphone-live-text-copy",
+    "iphone-notification-delay-check"
+  ],
+  "kimchi-fridge-freezer-modes": [
+    "refrigerator-subscription-install-check",
+    "dishwasher-rental-install-check",
+    "water-purifier-rental-check"
+  ],
+  "galaxy-ring-fit-charging": [
+    "galaxy-xr-prescription-lenses",
+    "galaxy-buds4-fit-compare",
+    "galaxy-smarttag3-compatibility"
+  ],
+  "iphone-missing-photos-check": [
+    "iphone-live-text-copy",
+    "iphone-photo-location-sharing",
+    "iphone-airdrop-recipient-check"
+  ],
+  "mobile-signup-limit-check": [
+    "number-transfer-fee-check",
+    "phone-loss-report-next-steps",
+    "mobile-number-change-check"
+  ],
+  "kt-shared-roaming-signup": [
+    "kt-long-stay-sms-check",
+    "overseas-roaming-loss-prep",
+    "mobile-line-suspension-check"
+  ],
+  "roaming-day-count-check": [
+    "kt-shared-roaming-signup",
+    "kt-long-stay-sms-check",
+    "mobile-insurance-claim-guide"
+  ],
+  "galaxy-book6-pro-size": [
+    "galaxy-tab-s11-comparison",
+    "galaxy-s26-model-comparison",
+    "galaxy-buds-fe-compatibility"
+  ],
+  "dehumidifier-drainage-care-check": [
+    "air-purifier-rental-cost",
+    "air-conditioner-subscription-check",
+    "robot-vacuum-care-check"
+  ],
+  "mobile-number-change-check": [
+    "phone-identity-check",
+    "mobile-unfair-sales-report",
+    "telecom-refund-check"
+  ],
+  "refrigerator-subscription-install-check": [
+    "kimchi-fridge-freezer-modes",
+    "washer-subscription-install-check",
+    "large-tv-moving-cost"
+  ],
+  "iphone-charge-limit-settings": [
+    "iphone-notification-delay-check",
+    "phone-repair-warranty-guide",
+    "iphone-missing-photos-check"
+  ],
+  "induction-subscription-install-check": [
+    "dishwasher-rental-install-check",
+    "lightwave-oven-care-check",
+    "kimchi-fridge-freezer-modes"
+  ],
+  "galaxy-watch-classic-fit": [
+    "galaxy-ring-fit-charging",
+    "galaxy-smarttag3-compatibility",
+    "galaxy-buds4-fit-compare"
+  ],
+  "galaxy-auto-blocker-check": [
+    "galaxy-ai-privacy-settings",
+    "galaxy-offline-find-settings",
+    "telecom-smishing-message-check"
+  ],
+  "child-data-cutoff-check": [
+    "zem-age-plan-change",
+    "minor-phone-opening",
+    "data-usage-plan-guide"
+  ],
+  "data-refill-coupon-check": [
+    "data-gift-recipient-check",
+    "skt-direct-data-tier",
+    "child-data-cutoff-check"
+  ],
+  "data-gift-recipient-check": [
+    "data-refill-coupon-check",
+    "child-data-cutoff-check",
+    "skt-usim-signup-gift-naverpay"
+  ],
+  "galaxy-buds-fe-compatibility": [
+    "galaxy-xr-prescription-lenses",
+    "galaxy-watch-classic-fit",
+    "galaxy-book6-pro-size"
+  ],
+  "robot-vacuum-care-check": [
+    "cordless-vacuum-battery-care",
+    "washer-subscription-install-check",
+    "dehumidifier-drainage-care-check"
+  ],
+  "washer-subscription-install-check": [
+    "dryer-subscription-install-check",
+    "induction-subscription-install-check",
+    "robot-vacuum-care-check"
+  ],
+  "telecom-smishing-message-check": [
+    "galaxy-auto-blocker-check",
+    "phone-identity-check",
+    "mobile-number-change-check"
+  ],
+  "iphone-notification-delay-check": [
+    "iphone-charge-limit-settings",
+    "iphone-airdrop-recipient-check",
+    "galaxy-auto-blocker-check"
+  ],
+  "telecom-outage-record-check": [
+    "mobile-bill-checklist",
+    "internet-cancellation-check",
+    "mobile-line-suspension-check"
+  ],
+  "galaxy-tab-s11-comparison": [
+    "galaxy-book6-pro-size",
+    "galaxy-s26-model-comparison",
+    "galaxy-buds-fe-compatibility"
+  ],
+  "iphone-app-privacy-report": [
+    "iphone-photo-location-sharing",
+    "galaxy-ai-privacy-settings",
+    "iphone-notification-delay-check"
+  ],
+  "dryer-subscription-install-check": [
+    "washer-subscription-install-check",
+    "rental-contract-terms-check",
+    "dehumidifier-drainage-care-check"
+  ],
+  "tethering-shared-data-check": [
+    "ai-app-mobile-data",
+    "data-gift-recipient-check",
+    "skt-direct-unlimited-plan-compare"
+  ],
+  "selective-discount-renewal": [
+    "unlocked-vs-carrier-cost",
+    "mobile-contract-cost-check",
+    "best-phone-buying-site"
+  ],
+  "galaxy-fe-generation-comparison": [
+    "galaxy-s26-model-comparison",
+    "fold8-series-model-guide",
+    "galaxy-s26-ultra-fold8"
+  ],
+  "garment-care-rental-check": [
+    "dryer-subscription-install-check",
+    "shoe-care-supply-check",
+    "massage-chair-space-check"
+  ],
+  "dishwasher-rental-install-check": [
+    "induction-subscription-install-check",
+    "water-purifier-rental-check",
+    "kimchi-fridge-freezer-modes"
+  ],
+  "mobile-line-suspension-check": [
+    "kt-internet-pause-or-cancel",
+    "kt-long-stay-sms-check",
+    "telecom-outage-record-check"
+  ],
+  "galaxy-offline-find-settings": [
+    "galaxy-smarttag3-compatibility",
+    "galaxy-repair-mode-check",
+    "phone-identity-check"
+  ],
+  "mobile-bill-dispute-prep": [
+    "mobile-bill-checklist",
+    "telecom-outage-record-check",
+    "mobile-payment-damage-report"
+  ],
+  "galaxy-s26-fe-comparison": [
+    "galaxy-fe-generation-comparison",
+    "fold8-series-model-guide",
+    "galaxy-book6-pro-size"
+  ],
+  "phone-storage-cleanup": [
+    "iphone-missing-photos-check",
+    "used-phone-sale-prep",
+    "galaxy-battery-self-check"
+  ],
+  "galaxy-fold8-ultra-comparison": [
+    "fold8-series-model-guide",
+    "galaxy-tab-s11-comparison",
+    "galaxy-s26-fe-comparison"
+  ],
+  "galaxy-s26-price-increase": [
+    "galaxy-s26-fe-comparison",
+    "openbox-phone-grade-guide",
+    "unlocked-phone-compatibility-check"
+  ],
+  "internet-renewal-cost-compare": [
+    "internet-relocation-check",
+    "internet-tv-bundle-guide",
+    "kt-internet-pause-or-cancel"
+  ],
+  "air-conditioner-subscription-check": [
+    "air-purifier-rental-cost",
+    "refrigerator-subscription-install-check",
+    "induction-subscription-install-check"
+  ],
+  "air-purifier-rental-cost": [
+    "air-conditioner-subscription-check",
+    "dehumidifier-drainage-care-check",
+    "water-purifier-rental-check"
+  ],
+  "global-llm-policy-guide": [
+    "modu-ai-mobile-guide",
+    "ai-app-mobile-data",
+    "iphone-app-privacy-report"
+  ],
+  "mobile-addon-charge-check": [
+    "mobile-bill-checklist",
+    "mobile-bill-dispute-prep",
+    "mobile-unfair-sales-report"
+  ],
+  "galaxy-ai-privacy-settings": [
+    "galaxy-auto-blocker-check",
+    "modu-ai-mobile-guide",
+    "global-llm-policy-guide"
+  ],
+  "mobile-unfair-sales-report": [
+    "mobile-addon-charge-check",
+    "mobile-signup-limit-check",
+    "minor-phone-opening"
+  ],
+  "iphone-18-pro-preorder-guide": [
+    "galaxy-fold8-ultra-comparison",
+    "iphone-charge-limit-settings",
+    "overseas-iphone-repair-check"
+  ],
+  "galaxy-repair-mode-check": [
+    "galaxy-battery-self-check",
+    "phone-storage-cleanup",
+    "phone-repair-warranty-guide"
+  ],
+  "galaxy-s26-ultra-fold8": [
+    "galaxy-fold8-ultra-comparison",
+    "galaxy-fe-generation-comparison",
+    "iphone-18-pro-preorder-guide"
+  ],
+  "water-purifier-rental-check": [
+    "lightwave-oven-care-check",
+    "refrigerator-subscription-install-check",
+    "air-purifier-rental-cost"
+  ],
+  "mvno-promo-benefit-guide": [
+    "data-usage-plan-guide",
+    "mvno-post-discount-cost",
+    "unlocked-vs-carrier-cost"
+  ],
+  "galaxy-s26-model-comparison": [
+    "galaxy-s26-fe-comparison",
+    "galaxy-s26-ultra-fold8",
+    "galaxy-fe-generation-comparison"
+  ],
+  "rental-contract-terms-check": [
+    "large-tv-moving-cost",
+    "dryer-subscription-install-check",
+    "air-conditioner-subscription-check"
+  ],
+  "galaxy-battery-self-check": [
+    "iphone-charge-limit-settings",
+    "galaxy-repair-mode-check",
+    "phone-storage-cleanup"
+  ],
+  "mobile-payment-damage-report": [
+    "telecom-smishing-message-check",
+    "mobile-addon-charge-check",
+    "mobile-payment-limit-check"
+  ],
+  "mobile-contract-cost-check": [
+    "mobile-bill-dispute-prep",
+    "selective-discount-renewal",
+    "number-transfer-fee-check"
+  ],
+  "internet-cancellation-check": [
+    "internet-tv-bundle-guide",
+    "internet-renewal-cost-compare",
+    "telecom-refund-check"
+  ],
+  "child-mobile-bill-alerts": [
+    "mobile-payment-limit-check",
+    "zem-age-plan-change",
+    "kids-phone-plan-guide"
+  ],
+  "overseas-roaming-loss-prep": [
+    "roaming-day-count-check",
+    "kt-shared-roaming-signup",
+    "galaxy-offline-find-settings"
+  ],
+  "mobile-insurance-claim-guide": [
+    "used-phone-imei-check",
+    "mobile-payment-limit-check",
+    "overseas-roaming-loss-prep"
+  ],
+  "used-iphone-activation-lock": [
+    "used-phone-sale-prep",
+    "overseas-iphone-repair-check",
+    "openbox-phone-grade-guide"
+  ],
+  "overseas-iphone-repair-check": [
+    "phone-repair-warranty-guide",
+    "iphone-18-pro-preorder-guide",
+    "unlocked-phone-compatibility-check"
+  ],
+  "mobile-payment-limit-check": [
+    "mobile-payment-damage-report",
+    "mobile-addon-charge-check",
+    "telecom-smishing-message-check"
+  ],
+  "phone-repair-warranty-guide": [
+    "galaxy-repair-mode-check",
+    "overseas-iphone-repair-check",
+    "galaxy-battery-self-check"
+  ],
+  "used-phone-sale-prep": [
+    "used-iphone-activation-lock",
+    "usim-change-device-registration",
+    "esim-device-id-check"
+  ],
+  "telecom-refund-check": [
+    "internet-cancellation-check",
+    "mobile-number-change-check",
+    "mvno-number-transfer-guide"
+  ],
+  "phone-identity-check": [
+    "mobile-signup-limit-check",
+    "mobile-payment-damage-report",
+    "mobile-unfair-sales-report"
+  ],
+  "phone-loss-report-next-steps": [
+    "galaxy-offline-find-settings",
+    "mobile-insurance-claim-guide",
+    "overseas-roaming-loss-prep"
+  ],
+  "internet-relocation-check": [
+    "internet-cancellation-check",
+    "kt-internet-pause-or-cancel",
+    "internet-installation-check"
+  ],
+  "internet-installation-check": [
+    "home-internet-speed-choice",
+    "internet-relocation-check",
+    "internet-renewal-cost-compare"
+  ],
+  "minor-phone-opening": [
+    "zem-age-plan-change",
+    "unlocked-phone-usim-zem-plan",
+    "child-mobile-bill-alerts"
+  ],
+  "fold8-series-model-guide": [
+    "galaxy-fold8-ultra-comparison",
+    "galaxy-s26-ultra-fold8",
+    "iphone-18-pro-preorder-guide"
+  ],
+  "unlocked-phone-compatibility-check": [
+    "esim-device-id-check",
+    "usim-change-device-registration",
+    "unlocked-vs-carrier-cost"
+  ],
+  "mobile-bill-checklist": [
+    "telecom-outage-record-check",
+    "mobile-bill-dispute-prep",
+    "mobile-contract-cost-check"
+  ],
+  "mvno-post-discount-cost": [
+    "mvno-promo-benefit-guide",
+    "family-mobile-cost-plan",
+    "mvno-number-transfer-guide"
+  ],
+  "number-transfer-fee-check": [
+    "mvno-number-transfer-guide",
+    "mobile-signup-limit-check",
+    "telecom-refund-check"
+  ],
+  "esim-device-id-check": [
+    "used-phone-imei-check",
+    "usim-change-device-registration",
+    "roaming-day-count-check"
+  ],
+  "family-mobile-cost-plan": [
+    "child-mobile-bill-alerts",
+    "senior-low-cost-plan",
+    "college-youth-plan-guide"
+  ],
+  "usim-change-device-registration": [
+    "esim-device-id-check",
+    "unlocked-phone-compatibility-check",
+    "unlocked-phone-usim-zem-plan"
+  ],
+  "data-usage-plan-guide": [
+    "tethering-shared-data-check",
+    "skt-direct-data-tier",
+    "mvno-promo-benefit-guide"
+  ],
+  "internet-tv-bundle-guide": [
+    "home-internet-speed-choice",
+    "internet-renewal-cost-compare",
+    "internet-installation-check"
+  ],
+  "used-phone-imei-check": [
+    "mobile-insurance-claim-guide",
+    "used-phone-sale-prep",
+    "phone-loss-report-next-steps"
+  ],
+  "openbox-phone-grade-guide": [
+    "used-phone-imei-check",
+    "used-iphone-activation-lock",
+    "galaxy-s26-price-increase"
+  ],
+  "unlocked-vs-carrier-cost": [
+    "galaxy-s26-price-increase",
+    "mobile-contract-cost-check",
+    "best-phone-buying-site"
+  ],
+  "mvno-number-transfer-guide": [
+    "number-transfer-fee-check",
+    "skt-number-port-usim-benefit",
+    "mvno-post-discount-cost"
+  ],
+  "best-phone-buying-site": [
+    "openbox-phone-grade-guide",
+    "used-iphone-activation-lock",
+    "galaxy-s26-price-increase"
+  ]
+}
