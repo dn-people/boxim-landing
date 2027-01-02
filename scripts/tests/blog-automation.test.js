@@ -22,6 +22,13 @@ const {
   validatePublicationDiff,
   validatePublicationFiles,
 } = require("../verify-blog");
+const {
+  LIGHT39,
+  applyAll,
+  loadRelated,
+  validateRelated,
+} = require("../apply-related-links");
+const { parsePublishedRows: parseTopicRows } = require("../blog-categories");
 
 const policy = JSON.parse(fs.readFileSync(
   path.join(projectDir, "docs", "blog", "AUTOMATION_POLICY.json"),
@@ -87,9 +94,24 @@ test("run gate distinguishes weekends, holidays, and business days", () => {
 });
 
 test("run gate fails closed when an annual calendar is missing", () => {
-  const result = loadRunGate({ projectDir, date: "2027-01-04" });
+  const result = loadRunGate({ projectDir, date: "2028-01-04" });
   assert.equal(result.status, "BLOCKED");
   assert.match(result.reason, /calendar missing/);
+});
+
+test("2027 calendar lets 1/4 through and skips substitute holidays", () => {
+  const calendar2027 = JSON.parse(fs.readFileSync(
+    path.join(projectDir, "docs", "blog", "holidays", "2027.json"),
+    "utf8",
+  ));
+  assert.equal(calendar2027.verifiedAt, "2027-01-02");
+  assert.equal(evaluateDate("2027-01-04", calendar2027).status, "ELIGIBLE_BUSINESS_DAY");
+  assert.equal(evaluateDate("2027-02-09", calendar2027).status, "SKIPPED_HOLIDAY");
+  assert.equal(evaluateDate("2027-05-03", calendar2027).status, "SKIPPED_HOLIDAY");
+  const openDay = loadRunGate({ projectDir, date: "2027-01-04" });
+  assert.notEqual(openDay.status, "BLOCKED");
+  assert.equal(loadRunGate({ projectDir, date: "2027-02-09" }).status, "SKIPPED_HOLIDAY");
+  assert.equal(loadRunGate({ projectDir, date: "2027-05-03" }).status, "SKIPPED_HOLIDAY");
 });
 
 test("run gate detects an already published date", () => {
@@ -401,4 +423,99 @@ test("product link validation rejects missing, mismatched, and internal UTM", ()
   ).errors.length, 1);
   assert.equal(validateProductLinks(link("/blog/?utm_source=dnpeople"), slug, productLinks).errors.length, 1);
   assert.equal(validateProductLinks(link("https://dnbn.co.kr/company?utm_source=dnpeople"), slug, productLinks).errors.length, 1);
+});
+
+test("related links list only published posts with balanced inbound counts", () => {
+  const slugs = parseTopicRows(fs.readFileSync(path.join(projectDir, "docs", "blog", "TOPICS.md"), "utf8"))
+    .map((row) => row.slug);
+  const related = loadRelated();
+  const { errors, inbound } = validateRelated(related, slugs);
+  assert.deepEqual(errors, []);
+  for (const slug of Object.keys(related)) {
+    assert.ok(slugs.includes(slug), `${slug} is listed but not published`);
+    assert.equal(related[slug].length, 3);
+    assert.equal(new Set(related[slug]).size, 3);
+    assert.ok(!related[slug].includes(slug));
+    for (const target of related[slug]) {
+      assert.ok(slugs.includes(target));
+      assert.ok(fs.existsSync(path.join(projectDir, "public", "blog", target, "index.html")));
+      assert.ok(!LIGHT39.has(target));
+    }
+    if (LIGHT39.has(slug)) assert.equal(inbound[slug], 0);
+    else {
+      assert.ok(inbound[slug] >= 3);
+      assert.ok(inbound[slug] <= 9);
+    }
+  }
+});
+
+test("a published post missing from RELATED_LINKS.json is not an error", () => {
+  const slugs = parseTopicRows(fs.readFileSync(path.join(projectDir, "docs", "blog", "TOPICS.md"), "utf8"))
+    .map((row) => row.slug);
+  const withNewPost = [...slugs, "brand-new-unlisted-post"];
+  assert.deepEqual(validateRelated(loadRelated(), withNewPost).errors, []);
+  assert.deepEqual(applyAll({ write: false, slugs: withNewPost }).errors, []);
+});
+
+test("related links reject listed posts that break the rules", () => {
+  const slugs = parseTopicRows(fs.readFileSync(path.join(projectDir, "docs", "blog", "TOPICS.md"), "utf8"))
+    .map((row) => row.slug);
+  const related = loadRelated();
+  const [slug] = Object.keys(related);
+  const [a, b, c] = related[slug];
+  const errorsFor = (changes) => validateRelated({ ...related, ...changes }, slugs).errors;
+  assert.ok(errorsFor({ "not-published": [a, b, c] }).includes("unknown slug not-published"));
+  assert.ok(errorsFor({ [slug]: [a, b] }).includes(`${slug} needs exactly 3 related links`));
+  assert.ok(errorsFor({ [slug]: [a, a, b] }).includes(`${slug} has duplicate related links`));
+  assert.ok(errorsFor({ [slug]: [a, b, slug] }).includes(`${slug} links to itself`));
+  assert.ok(errorsFor({ [slug]: [a, b, "not-published"] }).includes(`${slug} -> missing not-published`));
+  const [light39] = LIGHT39;
+  assert.ok(errorsFor({ [slug]: [a, b, light39] }).includes(`${light39} inbound 1, expected 0`));
+});
+
+test("related-link apply leaves applied posts unchanged with three live article links", () => {
+  const { reports, errors } = applyAll({ write: false });
+  assert.deepEqual(errors, []);
+  assert.equal(reports.length, Object.keys(loadRelated()).length);
+  assert.deepEqual(reports.filter((report) => report.errors.length), []);
+  assert.deepEqual(reports.filter((report) => report.changed), []);
+  for (const report of reports) {
+    const html = fs.readFileSync(path.join(projectDir, "public", "blog", report.slug, "index.html"), "utf8");
+    const nav = html.match(/<nav\b[^>]*class=["'][^"']*\brelated-posts\b[^"']*["'][^>]*>([\s\S]*?)<\/nav>/i);
+    assert.ok(nav);
+    const hrefs = [...nav[1].matchAll(/href="(\/blog\/[a-z0-9-]+\/)"/g)].map((match) => match[1]);
+    assert.equal(hrefs.length, 3);
+  }
+});
+
+test("new-article validation requires the related-posts box", async () => {
+  const current = await validatePublicationFiles({
+    projectDir,
+    slug: publicationSlug,
+    requireInlineImages: true,
+  });
+  assert.deepEqual(current.errors, []);
+
+  const fixtureDir = createPublicationFixture();
+  const articleFile = path.join(fixtureDir, "public", "blog", publicationSlug, "index.html");
+  try {
+    const html = fs.readFileSync(articleFile, "utf8");
+    const stripped = html.replace(/<nav\b[^>]*class=["'][^"']*\brelated-posts\b[^"']*["'][^>]*>[\s\S]*?<\/nav>/i, "");
+    assert.notEqual(stripped, html);
+    fs.writeFileSync(articleFile, stripped);
+    const missingBox = await validatePublicationFiles({
+      projectDir: fixtureDir,
+      slug: publicationSlug,
+      requireInlineImages: true,
+    });
+    assert.ok(missingBox.errors.some((error) => error.includes("related-posts box is missing")));
+
+    const oldPostCheck = await validatePublicationFiles({
+      projectDir: fixtureDir,
+      slug: publicationSlug,
+    });
+    assert.equal(oldPostCheck.errors.some((error) => error.includes("related-posts box is missing")), false);
+  } finally {
+    fs.rmSync(fixtureDir, { recursive: true, force: true });
+  }
 });
