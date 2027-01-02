@@ -63,7 +63,7 @@
 - **구조:** h1은 제목과 같은 값으로 정확히 1개, 질문형 h2는 6~9개로 쓴다.
 - **분량:** `<article>`의 공백 제외 가시 텍스트 2,500~4,000자, 표 1개 이상, ol 체크리스트
   1개 이상을 포함한다.
-- **내부 링크:** 기존 관련 글 1개 이상과 `/blog/` 링크를 넣는다.
+- **내부 링크:** `/blog/` 링크를 넣고, 「참고할 공식 사이트」 바로 뒤의 `함께 보면 좋은 글` 상자에 관련 글 3개를 넣는다. 그중 1개는 최근 30일 안에 올라온 글로 고르고, 라이트39 네 편(`skt-light39-usim-benefit`, `foldphone-skt-light39-plan`, `light39-data-topup-check`, `skt-second-phone-new-number`)은 넣지 않는다. 새 글은 `RELATED_LINKS.json`을 고치지 않는다.
 - **외부 링크:** 공식 사이트만 사용하고 `target="_blank" rel="noopener"`를 붙인다.
 - **이미지:** 직접 생성한 1200×630 PNG 썸네일을 `/blog/assets/<slug>.png`에 자가 호스팅하고, 본문에는
   각기 다른 설명 역할을 하는 1200×675 PNG 2장을 `/blog/assets/<slug>-<role>.png`에 자가 호스팅한다.
