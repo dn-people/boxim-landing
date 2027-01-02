@@ -17,7 +17,7 @@
     "blog:product-link": "node scripts/blog-product-links.js",
     "blog:mid-callout": "node scripts/apply-mid-callouts.js",
     "generate:blog-thumbnail": "node scripts/generate-blog-thumbnail.js",
-    "test:blog-automation": "node --test scripts/tests/blog-automation.test.js",
+    "test:blog-automation": "node --test scripts/tests/blog-automation.test.js scripts/tests/indexnow-notify.test.js",
     "verify:blog": "node scripts/verify-blog.js",
     "verify:aeo": "node scripts/verify-aeo.js",
     "predeploy": "npm run build",

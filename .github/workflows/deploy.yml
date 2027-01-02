@@ -86,3 +86,34 @@ jobs:
           publish_dir: ./build
           publish_branch: gh-pages
           force_orphan: true
+
+  notify:
+    name: Notify IndexNow
+    needs: deploy
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Notify Bing and Naver
+        env:
+          BASE: ${{ github.event.before }}
+          HEAD: ${{ github.sha }}
+        run: |
+          if [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            echo "처음 push라 알리지 않습니다"
+            exit 0
+          fi
+          node scripts/indexnow-notify.js --base "$BASE" --head "$HEAD"
